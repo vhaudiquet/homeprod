@@ -1,4 +1,4 @@
-# together.vhaudiquet.fr — a shared room where people and a Rhema agent
+# together.rhema.rs — a shared room where people and a Rhema agent
 # work on the same code. One pod, one SQLite file on longhorn.
 image:
     repository: git.vhaudiquet.fr/vhaudiquet/rhema-together
@@ -8,28 +8,35 @@ image:
 app:
     # Invite and setup links are built from this origin; https makes
     # the session cookie Secure.
-    publicUrl: https://together.vhaudiquet.fr
+    publicUrl: https://together.rhema.rs
     # Preview hosts are signed subdomains of this origin. The wildcard
-    # DNS record and certificate cover *.preview.together.vhaudiquet.fr.
-    previewOrigin: https://preview.together.vhaudiquet.fr
-    # Closed: the setup account and invite links are enough, and an
-    # account can make the server open SSH connections to any host.
-    allowRegistration: false
+    # DNS record and certificate cover *.preview.together.rhema.rs.
+    previewOrigin: https://preview.together.rhema.rs
+    # Open: any visitor may create an account, including through
+    # GitHub. An account can make the server open SSH connections to
+    # any host, so only run this for people you trust.
+    allowRegistration: true
     # Direct ssh targets may point at loopback or private addresses, so
     # a room can reach the LAN. Any invited account can then probe the
     # cluster and LAN through the room's worker.
     extraEnv:
         - name: TOGETHER_ALLOW_PRIVATE_TARGETS
-          value: ENC[AES256_GCM,data:1Q==,iv:pm9sB3sCz25tPIXqGba7HJT0agH4Q+potpce2Jxoh10=,tag:IXM8NTaEyhpNLCJyBFvq2w==,type:str]
+          value: ENC[AES256_GCM,data:MA==,iv:mLwnRtyzZlbeoWcIi31EHBq9tOaxRTmmAAD0JvaR+fg=,tag:s5CiVxYQgAQRUYKJY+s0cA==,type:str]
+        # GitHub OAuth app: homepage https://together.rhema.rs and
+        # callback https://together.rhema.rs/api/auth/github/callback.
+        - name: TOGETHER_GITHUB_CLIENT_ID
+          value: ENC[AES256_GCM,data:t2g5C6Gc6uTfMLqarZSUUuOwrs8=,iv:69HwCNNEqdeFShsde5Zlayf85pmicUZGvIiKao0ihk0=,tag:eEMsOx8xt0a4JFbD8Wj1Yg==,type:str]
+        - name: TOGETHER_GITHUB_CLIENT_SECRET
+          value: ENC[AES256_GCM,data:HBhRdBL1lAqiARn5UaIggCoC3o/uTDmWCsPj7iBjvLCC6hzzwU6amQ==,iv:/bgpk5OgzEAFC/q2EJqITmadEV2HhWxzcDU9mCmeQ0k=,tag:UbyO4yiXTnXOCLyqBYzkDg==,type:str]
 ingress:
     enabled: true
     className: traefik
     hosts:
-        - host: together.vhaudiquet.fr
+        - host: together.rhema.rs
           paths:
             - path: /
               pathType: Prefix
-        - host: '*.preview.together.vhaudiquet.fr'
+        - host: '*.preview.together.rhema.rs'
           paths:
             - path: /
               pathType: Prefix
@@ -48,27 +55,27 @@ resources:
         cpu: "2"
         memory: 2Gi
 sops:
-    lastmodified: "2026-11-30T22:25:44Z"
-    mac: ENC[AES256_GCM,data:kkR2vMU/BXyARUuIXE9bP/00mkslUw8mdp9AR6Ex1j4Qa+H/+8rcR2YGi4QsPe/KaO+rF+i7NtLSBQRyNMtY93G0I5lsazuS4vvZ6tH74svWGUfB+woFWkYcw5gruOtv8iEs+cR0eYkoMtENGjuMz8/jodUvIpV5pNr7EY+OlqQ=,iv:JzzUFN4etQlrsu2BTvkUS3KT9w4qFkcSco+rhTVKzz8=,tag:yp0nTojAbgYYVVWsKlaDHQ==,type:str]
+    lastmodified: "2026-12-04T20:24:25Z"
+    mac: ENC[AES256_GCM,data:lPVZGn2x04LvLN0jw0XC5gp7JhhAi/6KfjdllJpDUaUCjG2GJu02ooH6R2ewSCUWdSW+CF89A2dD4ZcLavIpqR85hm+Q5EAF4KWEzKk8Y6bE563tCQ+AljUTk5JDTBeLHaZyqV2p/XlP5Lkf/bV+sLGID+RAUwmR2RB0mQwUOac=,iv:nPkeNwWdhErjsKfJ8+/cy/e0ahSCFE+eWXHmTgotTYo=,tag:ZlHC0pqS/6g+iFqt+W/fWw==,type:str]
     pgp:
-        - created_at: "2026-11-30T22:25:44Z"
+        - created_at: "2026-12-04T20:24:25Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hQIMA7uy4qQr71wiAQ/+NACpBoxWLc9LzmrvMlKEEZL9FTevFml1bbih/HD5P6Ew
-            oH2/EiMnKI56X8sm5rWj6hxGAGG9KCsZRw1hd3pwKqIBCJEhYgGSfTuUH297XQVQ
-            gKzt1UboGPiiSHGbStj7gDWZgAysAJR1IorbwBdoOQp8wRDhanTKJr5fDG3/5yFf
-            vBt3qvXSM+xI9xjildgKT1P/UkvgPRegYWcgA3T2uTTWhEljmmwNB1Kbo0dwPvIh
-            ewzkFbfY2AR0U07fB9UAUs7XblQd2Awv3BR4GliA2OAhkcE26UWdxhJDdX3uHwqQ
-            Qy58Qmc19iK3dUeNCspfPOefGXUEEG6aoBvmSnW3U/ndFR9Jey7G3RCSV4aOSfdH
-            sMhM2L58PBpgSbJzmDpJvZQ2tyIbuj7iyBBkePQM6o9ngS0MJ/jYGQGl00pTHCnw
-            plEoDPvm41j1eMqU53z8EPJUDtLtHnobK9/8K7zivDY30N5dgCQoc+sQy4GklPyn
-            F5nrgBL+HzBwwxheXbv25u4UFz2UFfVphYarBfbdgD7+gnIpGCb71Ss/mnkbYeov
-            ygRPP0GGSBxwHz+9kK0PVxkIJ1qKlsDM9Fq6z9u4a5Vll9Qxro4JfNnF/b9Lesfm
-            FZLyrPDmbiMVeB9jNWfM3ud7/tCsD6uCVjaagg2bvNvyOLcjNZP8vMNNDIT+VDDS
-            XgGHjLKPPppWwdYmSR6Wn70ccYjKu2C85W5OUktIrYeysi5q5Rt2XCknHrQVpWi0
-            bWHaOmVJ14Plqb//rd3MKs/t62QbxK37sKNuh08o8trOpRMBE/eCjad4uFxwcao=
-            =GzbE
+            hQIMA7uy4qQr71wiARAAj/dka0AmItloHPbu22EOM1vJGuQ4KXFq151XjbThRTXj
+            +VAg0w/vrYKQYc4UyZCuqlcBjWmIpcb+YQ/XlSMJRJ/B+nyqhzcVw3VtPvAEccvq
+            8TAk0nyGbRzXX0xnT2jqoRW3AJTgU3rJM8wBmDI6cshK0bAhyhCGzIaFictgmaWt
+            1SlOFx/HEs4J8cOp/3GV+HW5/sKN07aAuI9+Rfk2a6sPaV+0tCLGJYfLVpspKvRO
+            d4prCsZOoW9P9D5DBDNSBkGPmn6Ejev8EQ6TW2YtggbJEM1+UBdNuPn4AanVDLdg
+            xYi4IPTnbJat2+t6BKpUsKAj4rYPenbKZXzQQkkDELDJbvdVNq6+vWZMZ2NqSQbZ
+            s4nWP8BZo4Zz3nmmqLIwQwn1Ypi4YPV6w7SSSEqPggi4ODoIz7YVb0zgSOhZTARZ
+            aMEt2LymqzF/+Hj7pPToDa9Eqnt+vhs11HWgH/fKuU6GNnVAoyTHh3GEn7sRVJse
+            MB+R/Gy0Lrxx9uAmN2odh/w2GlfSQstxXimBZ4F7tH+wRAIoWySuDBWUSefDLK+t
+            SN3K/mBk1N4VTx7os9oIlrldsjgNGLBgTGmUeh4ngN8EMiyLX7Ft5HHeGw/FtzjK
+            ppNHOrys3SoKFRGCvb9oQoi2cqDiHSJuAyFMj5Is430QzX0q1rcYxf6UyeJlvvPS
+            XgHFRQOHIEqtvsmpG+jrOk2wIROxDdqapZsWhJfXtPLpWlve+wiPCn4krSPhnksp
+            OMJgI6XdUyh40CPSiWr1H5ciEZ69DFlCGIGyem72GTbwz7Y35G7DTuWnXTIxp9M=
+            =VvIp
             -----END PGP MESSAGE-----
           fp: DC6910268E657FF70BA7EC289974494E76938DDC
     encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$

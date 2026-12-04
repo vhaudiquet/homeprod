@@ -82,8 +82,9 @@ data:
         handle @alexscript {
             reverse_proxy traefik.traefik.svc.cluster.local.:80
         }
+        # The instance moved to together.rhema.rs; keep old links working.
         handle @together {
-            reverse_proxy traefik.traefik.svc.cluster.local.:80
+            redir https://together.rhema.rs{uri} permanent
         }
 
         # Docker VM services (via Docker Traefik)
@@ -154,9 +155,14 @@ data:
       reverse_proxy traefik.traefik.svc.cluster.local.:80
     }
 
-    # Rhema Together previews: every signed <host>.preview.together.vhaudiquet.fr
+    together.rhema.rs {
+      tls /etc/caddy/certs/together-rhema-rs/tls.crt /etc/caddy/certs/together-rhema-rs/tls.key
+      reverse_proxy traefik.traefik.svc.cluster.local.:80
+    }
+
+    # Rhema Together previews: every signed <host>.preview.together.rhema.rs
     # is one room's port or static target.
-    *.preview.together.vhaudiquet.fr {
-      tls /etc/caddy/certs/wildcard-preview-together-vhaudiquet-fr/tls.crt /etc/caddy/certs/wildcard-preview-together-vhaudiquet-fr/tls.key
+    *.preview.together.rhema.rs {
+      tls /etc/caddy/certs/wildcard-preview-together-rhema-rs/tls.crt /etc/caddy/certs/wildcard-preview-together-rhema-rs/tls.key
       reverse_proxy traefik.traefik.svc.cluster.local.:80
     }

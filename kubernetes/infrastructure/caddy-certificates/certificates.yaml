@@ -208,21 +208,37 @@ spec:
   duration: 2160h # 90 days
   renewBefore: 360h # 15 days before expiry
 ---
-# Wildcard for the rhema-together preview hosts
-# (<signed>.preview.together.vhaudiquet.fr). The zone's *.vhaudiquet.fr
-# certificate covers one label only, so this needs its own record.
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: wildcard-preview-together-vhaudiquet-fr
+  name: together-rhema-rs
   namespace: caddy
 spec:
-  secretName: wildcard-preview-together-vhaudiquet-fr-tls
+  secretName: together-rhema-rs-tls
   issuerRef:
     name: letsencrypt-production
     kind: ClusterIssuer
-  commonName: "*.preview.together.vhaudiquet.fr"
+  commonName: together.rhema.rs
   dnsNames:
-    - "*.preview.together.vhaudiquet.fr"
+    - together.rhema.rs
+  duration: 2160h # 90 days
+  renewBefore: 360h # 15 days before expiry
+---
+# Wildcard for the rhema-together preview hosts
+# (<signed>.preview.together.rhema.rs). The zone has no *.rhema.rs
+# certificate, so this needs its own record.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wildcard-preview-together-rhema-rs
+  namespace: caddy
+spec:
+  secretName: wildcard-preview-together-rhema-rs-tls
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  commonName: "*.preview.together.rhema.rs"
+  dnsNames:
+    - "*.preview.together.rhema.rs"
   duration: 2160h # 90 days
   renewBefore: 360h # 15 days before expiry

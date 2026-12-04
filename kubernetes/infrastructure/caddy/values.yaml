@@ -36,66 +36,70 @@ health:
 volumes:
     - name: vhaudiquet-fr-tls
       secret:
-        secretName: vhaudiquet-fr-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:vnUUOWUErMSdn47ZnWHFgTE=,iv:ZPSC7pOA76HFUdc5dqXwCmR1LqsVXBNfbAyPA9JFbEc=,tag:1vYj1TM7bEXHbjjZNPJPkg==,type:str]
+        optional: ENC[AES256_GCM,data:LkAsSQ==,iv:JmLqSdOFl8PWTUy3gyVBl6FXgeaw/7ZYooK9cgLYQOM=,tag:yIlFl5dJ8wPrZSG5aook+A==,type:bool]
     - name: wildcard-vhaudiquet-fr-tls
       secret:
-        secretName: wildcard-vhaudiquet-fr-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:Eh7o+8QjY1ESXlN9HDA299Gqa/6e2fuF6CU=,iv:uOerficlAO/3R/1fc2IirRvzZ5Kms8izoXVQ3OFOJRA=,tag:aGGnYumTCO58HXpe4YGDkQ==,type:str]
+        optional: ENC[AES256_GCM,data:eqCPxA==,iv:yevfAG6ZLKsqJ6fT0k4i7ng0R4DZ9tVJF1IGIyVcNvo=,tag:6SNlk+jXZ5MVj6eSENW5yQ==,type:bool]
     # semery.fr certs from cert-manager (OVH DNS-01)
     - name: semery-fr-tls
       secret:
-        secretName: semery-fr-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:+9WvVGKdUZ9jnfKdHQ==,iv:tMj+f8jmfy9Da3AToI0aoq8MjbWzmTINlBPrG6nsZnc=,tag:m/gLaG0I8puuh/8HIPnyeg==,type:str]
+        optional: ENC[AES256_GCM,data:+f63TA==,iv:F1TZhZrdUY7MNRiIvGt3kdfYxhteY9duup2WOssQsS4=,tag:NdGtv30MwBLFRiuOwdxRiQ==,type:bool]
     - name: wildcard-semery-fr-tls
       secret:
-        secretName: wildcard-semery-fr-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:0WGhdljQoVngcrLbA/AO1mwcKBxaRg==,iv:he5EgRwzQIxxVVisBQQV1iY0W4D6F1ROFHhP6X2Q3i8=,tag:gpXkFbSbpZM2z4oz+DkmAQ==,type:str]
+        optional: ENC[AES256_GCM,data:8tKQiw==,iv:JQe4ViRPKGe85pPArkfubO/NEfehDpHVezXqEl1jHeQ=,tag:8Rwam4kfahRQ//Q7N8VP5w==,type:bool]
     - name: buildpath-win-tls
       secret:
-        secretName: buildpath-win-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:4+ohyv6lYu2BIMQuz6qxjZY=,iv:z44YYTISk7PMDXgbZNGBNIj3UyYd2m8W7nffcZXoAFE=,tag:vIh0wc5Iijz5er8TTztueA==,type:str]
+        optional: ENC[AES256_GCM,data:AtujQg==,iv:MUSppBC27sMQei7PJQX1tUZaeSX+x/rZor3ZgelivdE=,tag:xHI0dPA5wo8bx/M/0e/VuA==,type:bool]
     # saggar.dev cert from cert-manager (Porkbun DNS-01)
     - name: saggar-dev-tls
       secret:
-        secretName: saggar-dev-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:ChyJ+j2RfD/SXQzngM8=,iv:UD3uJCB9UlmvKiPpwlrHl3q/yJlXn/BASAQx8oWtmxs=,tag:pfyIu27prk8hoKFG/GCjAw==,type:str]
+        optional: ENC[AES256_GCM,data:qZ+EOw==,iv:YR+Qkk7HS1viGMgvoifx68iWXBV0fQa1T3GGjofh71c=,tag:oQPu4PxRU1j/phZyfJ//XA==,type:bool]
     - name: api-saggar-dev-tls
       secret:
-        secretName: api-saggar-dev-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:ZtUqw0VJpyfJjWKhO3pKFeyK,iv:bbP84s5ZXeEDALa5zlCb4KxGBhZn+yDhJ3hgnKw/brk=,tag:owUdYwa7/g+8NojI261uZg==,type:str]
+        optional: ENC[AES256_GCM,data:KxDlQQ==,iv:98UjO4qRYFCK5Nlg2AEFEd6qhPJg9gIR0i2y1Gjh0MU=,tag:t2fTB1cwNampx3WVPPlqhA==,type:bool]
     # docs.saggar.dev cert — the saggar book (static nginx)
     - name: docs-saggar-dev-tls
       secret:
-        secretName: docs-saggar-dev-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:0mxTrNVvMOJVfvglPIPSB0zAzw==,iv:Ta4ianOy6bqDdz0OXbqY2Gp++rou1okw+OOoMMtZw2c=,tag:47O6wPFuyQAqzC/cbV/Xaw==,type:str]
+        optional: ENC[AES256_GCM,data:Q2q+Pg==,iv:DWs2ssbepeOko0Z60o5lzK37w2+ku4QpzV2QJYnJl7U=,tag:7seBl8Jxgj/qsMTy+aQUyQ==,type:bool]
     # get.saggar.dev cert — the saggar distribution host (garage web)
     - name: get-saggar-dev-tls
       secret:
-        secretName: get-saggar-dev-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:9ZCKF1IlyGfApvvBgHxzMEBl,iv:3Jiq+Vblwa1ECVhHp8GzPzbn41dRHguXQqVTkrjsjak=,tag:KWqhewWVM4R1TNG2yJHFfA==,type:str]
+        optional: ENC[AES256_GCM,data:8NCkcw==,iv:Vi3mKqI3CQam/gwab8e3PtRBq5SejuXLWyjewLg7ZD8=,tag:FP9ia3ual3K1/W4GsaPDNA==,type:bool]
     # rhema.rs certs from cert-manager (Cloudflare DNS-01)
     - name: rhema-rs-tls
       secret:
-        secretName: rhema-rs-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:A96D/vdki+7k18RE,iv:1ss2uJ9SznF+nV611TlSlqnXOugqWnCiiMXVXAsrOGo=,tag:7XBxudl9g9lNHBWgRr4N0w==,type:str]
+        optional: ENC[AES256_GCM,data:yumfNQ==,iv:znTzPsmVNK7VWWuz2I1F11vxUB6PrLkdv3LVIfHk9hs=,tag:3olDmuXEvsrsJ4kkZOi0fg==,type:bool]
     - name: www-rhema-rs-tls
       secret:
-        secretName: www-rhema-rs-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:MiTwIM4kXtXxVkhjAR5f1A==,iv:fywqpFHUWUBBZfZ3lMlFJqwDvIfUj6AhibtzHsfSJHY=,tag:5BUi2U8qjNrEp/+iy4+fOg==,type:str]
+        optional: ENC[AES256_GCM,data:U7GSxg==,iv:1sRG/UM8rvqmENAsAe5J0QgV14L6MvmAwNgRBf8JPFA=,tag:1GubZ923vvfwZu5abBCE3g==,type:bool]
     - name: get-rhema-rs-tls
       secret:
-        secretName: get-rhema-rs-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:55Gp+CiQo7ysXKMhaty3IA==,iv:zYgIruZkTCM3H5BBRTDabA5fHy3RDMMVlp9KXGU8X/0=,tag:KYdFBOtBZ2bCj/YPX6ornQ==,type:str]
+        optional: ENC[AES256_GCM,data:idYRWw==,iv:SXdqw3DnQfSZdMvOHblYc0Y5fq8C5+ie9Jdm7Mn8jSE=,tag:gHKQHdW/jVXnpr8/htkpow==,type:bool]
     - name: s3-rhema-rs-tls
       secret:
-        secretName: s3-rhema-rs-tls
-        optional: true
-    # together.vhaudiquet.fr preview wildcard (cert-manager, Cloudflare DNS-01)
-    - name: wildcard-preview-together-vhaudiquet-fr-tls
+        secretName: ENC[AES256_GCM,data:AxAIpFFe69/654EZ6uam,iv:anfJqc0x2NAsFs7yMbYWet/B6mOexSuXZWdDuQo/meY=,tag:e9+0oO0HbpZRWJG4cdCpoQ==,type:str]
+        optional: ENC[AES256_GCM,data:tl6+XA==,iv:iKQdSWLIZlvnM4+PcU7Ln+FXrXCDB9GSeDyKeJ5Ogu4=,tag:RKWdP+xMub7wh8TyjDAr4g==,type:bool]
+    # together.rhema.rs and its preview wildcard (cert-manager, Cloudflare DNS-01)
+    - name: together-rhema-rs-tls
       secret:
-        secretName: wildcard-preview-together-vhaudiquet-fr-tls
-        optional: true
+        secretName: ENC[AES256_GCM,data:4UMNbvnrOt8rJcxAVlZmK5Q2649o,iv:Xr6Csg45KWUBLzP+v75BX5zGdyBzgvah/4gnlJZ3Wgg=,tag:HqdT7IO+AMi5lksXcdDo4A==,type:str]
+        optional: ENC[AES256_GCM,data:+NhMKQ==,iv:H/dqDosuUc1aGgnFmuXn6RIq1PePPs0kOluHSbCw3XE=,tag:HS3BYTnzc0C6VZ8YPHmgbA==,type:bool]
+    - name: wildcard-preview-together-rhema-rs-tls
+      secret:
+        secretName: ENC[AES256_GCM,data:kT60YLtKDO5OVzIpkU8Q71ZR1Fk1NtFuQ3FFJe10U+jadjgQcjE=,iv:n8R80OoLjG4clGd60oY+WM20EUtYKAJwWaGdgsbOTO4=,tag:/88Pw00xoAmWjg/8Ra0iQw==,type:str]
+        optional: ENC[AES256_GCM,data:VqTb5g==,iv:D86wjKnfhcUE2kqy+m5XCiQFlW3CIZkswYBYxNwd2Pc=,tag:Vj7W47JCB3H/bPkr1AeJIg==,type:bool]
     - name: routes
       configMap:
         name: caddy-routes
@@ -140,8 +144,11 @@ volumeMounts:
     - name: s3-rhema-rs-tls
       mountPath: /etc/caddy/certs/s3-rhema-rs
       readOnly: true
-    - name: wildcard-preview-together-vhaudiquet-fr-tls
-      mountPath: /etc/caddy/certs/wildcard-preview-together-vhaudiquet-fr
+    - name: together-rhema-rs-tls
+      mountPath: /etc/caddy/certs/together-rhema-rs
+      readOnly: true
+    - name: wildcard-preview-together-rhema-rs-tls
+      mountPath: /etc/caddy/certs/wildcard-preview-together-rhema-rs
       readOnly: true
     - name: routes
       mountPath: /etc/caddy/routes
@@ -167,7 +174,7 @@ affinity:
             - weight: 100
               preference:
                 matchExpressions:
-                    - key: ENC[AES256_GCM,data:dip4IBybNSpYwQzeQ1SWE9ez8vw=,iv:PthFDkh2SKDGw6fCisbfkM0KE0UbfVs2hQ3q2ViS31g=,tag:jfhjo5EA+h+efC/7+VEckw==,type:str]
+                    - key: ENC[AES256_GCM,data:X/G5gzc0V6Scqnjnr9MGFG7c/xQ=,iv:IROIhcm3W/uu4g84TAkbGIo/ALYISk9NJzs04otalOc=,tag:imWnf7qBEp76HgRC7bUSJw==,type:str]
                       operator: NotIn
                       values:
                         - "true"
@@ -181,36 +188,37 @@ affinity:
                 topologyKey: kubernetes.io/hostname
 tolerations:
     # Tolerate the failover taint so caddy CAN schedule on p330 (small-node-1).
-    - key: ENC[AES256_GCM,data:EVmnD6PFfl43,iv:/+xhRXWHIpM6O1VXYOYogsvNZe7oN2ZTggQPtKq4uTc=,tag:rAXQi7ndUisgKr8tncav1g==,type:str]
+    - key: ENC[AES256_GCM,data:4ODUTmlyXyVH,iv:5doeOmIAizOc4NJTNU7114uaKOkLzXb41rd2oTqYJzM=,tag:0TDGKfVLC8BllIJSflBvCQ==,type:str]
       operator: Equal
-      value: failover
+      value: ENC[AES256_GCM,data:GR4EQEDLhVg=,iv:v+SCVDYyhqb9NK+U4w9Dt6rUkXJrpysqLNhH1NInN3k=,tag:LrMLEE6JGKK9QRMF0c+xFg==,type:str]
       effect: NoSchedule
-    - key: ENC[AES256_GCM,data:c4VsmtdebCi6Lj+C8zBzcSikWaJB5i8rez6tjeNGi++x7ti+dQ==,iv:ifoOCk9O3K20kaU3bflZsi1uJWDnD+ApQ1Rdjr3YAU0=,tag:DcJWSGkLZ/He3ppIJowG6g==,type:str]
+    - key: ENC[AES256_GCM,data:B8+/DrK9dm8A/KXwXcHGqh41762p9Pkyo6NQYssCiiDwm1usIg==,iv:+2MjrjQY74I1TULnauCGhT3U9p8HdNcrE5SKe8QP+gw=,tag:hIL3QypTf+dVdeckMkBU+g==,type:str]
       operator: Exists
       effect: NoSchedule
 sops:
-    lastmodified: "2026-11-28T10:36:11Z"
-    mac: ENC[AES256_GCM,data:xSXMJ3I2A62WvFzL2cPYHfue5ed8Sk3E1SudRpMmNtMkRXSR05mQhe4eu68L4r++Kz/U5GAttLBIRcIAp9pVZul166+YfjpFg6E2O0d6QadPXV/sa+GhpTjjaJsJh/meLAZ/ShiSUX4/XvDi637/WMtTNDI5ElWeMrVoRw+Y2w8=,iv:fCg+M6wenZgM4foxOkg3x6s7cSZWrRW+D7VmdaqtRwM=,tag:aKgD92bbq1zhpQuf1gQS1Q==,type:str]
+    lastmodified: "2026-12-04T20:24:25Z"
+    mac: ENC[AES256_GCM,data:WVr3qSNhtg4+7gJA8njVl2gUZ1BgPpWnaCd8w83Y4mQAr8NGpVeKCZ+i1alwiEoszxjapZX8kg8G9fX57jbxVbZxcN+2aGGbybz2psFE1TGf6sXYUIn3hDwMC/BMEeZ1FfqAgFHaGp2Fr0cyvtnhVSraB1I4a7MmAg7WToVK3Wk=,iv:UghAn34ozi/bJcxYx0tSdlT8zhUV4GO+l02lBiI7wZQ=,tag:mTqLxxpsmrbIvefSTrpwSA==,type:str]
     pgp:
-        - created_at: "2026-11-28T10:36:11Z"
+        - created_at: "2026-12-04T20:24:25Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hQIMA7uy4qQr71wiARAAregcTc6eq0J55uyR+hB3Hh6iV3LHnOHBlIOEJDlgmIa8
-            HzsyvQVTFIpF7M41ltvhzzBVuP+nRoYIOvuZcLZtJukxdbY4hhVY1KHd4azX1gpe
-            0zXgTsG7QuWpBdQRlA2zOaFJ6uHSWGLemGAph76yUB8ARY7ytGPMYq28C/u+Isfh
-            +2gIg7WdR90bZlPYgx7TWqEIrzDJid9rmOJ8DsjLY6FbGELcKr50qUyLmXEtOfo4
-            TfB9IYUXiyOKOnjxzVLjVmvtlyUVC2fCIVrqJV4McvpwlMEYqQ4g/1YwjrOXL2hD
-            LrxoF3YdrAxktLS1b7yI1RubXWZjfKEqIJzMKSfrZlX4nuq87jPGRJOq+XnSDkCU
-            kB+u1efFTvtxPkLzj6Bjtfv7WullSv6871bcjxFXtLL/IJCkp1RPIfO79WLTqyWj
-            8P0rJvWb+RIUDaFu1/DRv4MI66QHedbFBkS4Ylm4UysA+7WnfW6Kxu9tNkfEU4AS
-            dZNwO2XSPfr/wzg/lnJNqhWJYYZmoBDOilBuKaTu6zEc5Sd5dGI6YHah/NFfTTmI
-            Ce2PGMzztuCJBvfvvTAy+fqaml00WMiNuW580h+ZujIpEk2lYMWrKoMr5I/UsW49
-            vbXM9l+Vn6Q0yHsAmCXxKCycUQcIhwtpGY9a0NK8GJr25A7pUyRTxpCxOpv3ZBrS
-            XgHRpNQF033R5uaRVM9PLRGgZORXdoPfeGk+ONPdtPE8g0dbh84o2TYHJEbhxkDb
-            eUS4he6cX0nqKmEAI0OCPxGk1RSfalPZyJpSojNQvypAHen1ueU8TwDWE7JfCjE=
-            =FiZN
+            hQIMA7uy4qQr71wiAQ/+KZB09Hi+h5IGmKmdM422xpo+naY55tjBstHPyZWI1nS5
+            8f4UfvG4pMHKuTii6zFGxAVlkwiGJd4aGES6QopvQ+qxImuLYWSG/Iniw3ytJv7E
+            9btqhjfQnyXN0qwZ0lW8ZZ9jJYrN6b97eHHNtAt5S9sHAxfaDotSmQS4nbD1iNOJ
+            npqATz8GiwmieWhTWRjPRcFUIRglGd/IHgxE1fCNOfCVmA6Wxqca27Z3Js6d1pl4
+            auvbwOBgg3U/lYZfS9W8bc3NLbCBwDb83HnkyQ3ZYB1LvSkNmSqBxCT6J8qGliBJ
+            O6QFBn7dwaj8tdvWlehhVZochWuWFsFBBtgAnGekJ4IBZfU1KPavJ1sQqQzU8Pjm
+            HxkUoka8CbB9HxdYqERBJp3aAFV9k+IDQxYJor4G/29lyTfe/rJQMOmdUTV+LvU7
+            z/VY1vXxf4UD18xWE9pMTV4ws3pipBDKR9WovjH8KQDsznLh92mpq/rcdvl3jMr3
+            V8ne3/KbkVcXoZhWmG83eH5Zwt84GQstTtkDrtDUIPTFXoZSgqne5TW3/P1l69xM
+            YPzPGaziDJ0EkvAKe6IgaENRWIKjr/qNPqrtbdEvUjJetjqFODTTrN74opy2dwhg
+            GEbZIVJMLAXJRwP5w2j3zW1SNTO4acyo49357BhaSFcIoFuYVggempPrM2rNzvHS
+            XAG2ss2xZl/T5K0tpcK+52qDiXzfrXPeqlRIRQmtFlCvsAV8U5E7NW4ueHNuVBag
+            fCgQGnYk2Xx4S78UJA4FYAPIBpKwMtEmoB1kcZaF9NIJcIlSrVvuvc937cUJ
+            =tqCA
             -----END PGP MESSAGE-----
           fp: DC6910268E657FF70BA7EC289974494E76938DDC
-    encrypted_regex: ^(data|stringData|.*key|.*crt)$
+    encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
+    mac_only_encrypted: true
     version: 3.10.2
