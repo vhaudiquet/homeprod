@@ -12,7 +12,7 @@ spec:
         name: blocky
         namespace: blocky
       chart: blocky
-      version: "11.2.1"
+      version: "11.4.0"
       interval: 1m
   valuesFrom:
     - kind: Secret
