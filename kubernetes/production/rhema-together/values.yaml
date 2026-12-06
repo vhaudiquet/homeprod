@@ -16,18 +16,13 @@ app:
     # GitHub. An account can make the server open SSH connections to
     # any host, so only run this for people you trust.
     allowRegistration: true
-    # Direct ssh targets may point at loopback or private addresses, so
-    # a room can reach the LAN. Any invited account can then probe the
-    # cluster and LAN through the room's worker.
+    # GitHub OAuth app: homepage https://together.rhema.rs and
+    # callback https://together.rhema.rs/api/auth/github/callback.
     extraEnv:
-        - name: TOGETHER_ALLOW_PRIVATE_TARGETS
-          value: ENC[AES256_GCM,data:MA==,iv:mLwnRtyzZlbeoWcIi31EHBq9tOaxRTmmAAD0JvaR+fg=,tag:s5CiVxYQgAQRUYKJY+s0cA==,type:str]
-        # GitHub OAuth app: homepage https://together.rhema.rs and
-        # callback https://together.rhema.rs/api/auth/github/callback.
         - name: TOGETHER_GITHUB_CLIENT_ID
-          value: ENC[AES256_GCM,data:t2g5C6Gc6uTfMLqarZSUUuOwrs8=,iv:69HwCNNEqdeFShsde5Zlayf85pmicUZGvIiKao0ihk0=,tag:eEMsOx8xt0a4JFbD8Wj1Yg==,type:str]
+          value: ENC[AES256_GCM,data:Yfh3YK9RTDaydDgULrZz2zQgKeE=,iv:hLz5zyUQztNvQfnlUL1YCzFulIfGt+2tDfpnMJdWZuw=,tag:6DqyLM9DkHmI+A9C2ga3FA==,type:str]
         - name: TOGETHER_GITHUB_CLIENT_SECRET
-          value: ENC[AES256_GCM,data:HBhRdBL1lAqiARn5UaIggCoC3o/uTDmWCsPj7iBjvLCC6hzzwU6amQ==,iv:/bgpk5OgzEAFC/q2EJqITmadEV2HhWxzcDU9mCmeQ0k=,tag:UbyO4yiXTnXOCLyqBYzkDg==,type:str]
+          value: ENC[AES256_GCM,data:WxilRpEf76VhvoL8KKcHw3JffJqY3pNumTw3d8rUPx/YXzBlC2rWkg==,iv:bY4KeRsMwAlW6PEkyfPRlwBhVP+6ruOHHUFtKydc2rc=,tag:sXEalH9EbbscOVmdlxn4MA==,type:str]
 ingress:
     enabled: true
     className: traefik
@@ -55,27 +50,27 @@ resources:
         cpu: "2"
         memory: 2Gi
 sops:
-    lastmodified: "2026-12-04T20:24:25Z"
-    mac: ENC[AES256_GCM,data:lPVZGn2x04LvLN0jw0XC5gp7JhhAi/6KfjdllJpDUaUCjG2GJu02ooH6R2ewSCUWdSW+CF89A2dD4ZcLavIpqR85hm+Q5EAF4KWEzKk8Y6bE563tCQ+AljUTk5JDTBeLHaZyqV2p/XlP5Lkf/bV+sLGID+RAUwmR2RB0mQwUOac=,iv:nPkeNwWdhErjsKfJ8+/cy/e0ahSCFE+eWXHmTgotTYo=,tag:ZlHC0pqS/6g+iFqt+W/fWw==,type:str]
+    lastmodified: "2026-12-06T11:18:41Z"
+    mac: ENC[AES256_GCM,data:CyP8os4fgMe+8bpAR3tV8S0rsHj7b/B4uHWsc0J6vvvKNfNXqgxtBCM1xU+74asFoJ9Xu5gStYHzPHaoojTwSrE8Nmy5xHa5oDjXADDbt0x3iVg63UpujPr2ZbbsyMY7Yr2i7mqB6E8Dw8EIYocusLPYj2S9vRK3CEQFCTMyl9s=,iv:rdpqVqF8tgJyNQiME4ZDkYCiyXwbmN4UawfANXvdWGc=,tag:aGn5XdLE61PfdxXCBiZZsg==,type:str]
     pgp:
-        - created_at: "2026-12-04T20:24:25Z"
+        - created_at: "2026-12-06T11:18:41Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hQIMA7uy4qQr71wiARAAj/dka0AmItloHPbu22EOM1vJGuQ4KXFq151XjbThRTXj
-            +VAg0w/vrYKQYc4UyZCuqlcBjWmIpcb+YQ/XlSMJRJ/B+nyqhzcVw3VtPvAEccvq
-            8TAk0nyGbRzXX0xnT2jqoRW3AJTgU3rJM8wBmDI6cshK0bAhyhCGzIaFictgmaWt
-            1SlOFx/HEs4J8cOp/3GV+HW5/sKN07aAuI9+Rfk2a6sPaV+0tCLGJYfLVpspKvRO
-            d4prCsZOoW9P9D5DBDNSBkGPmn6Ejev8EQ6TW2YtggbJEM1+UBdNuPn4AanVDLdg
-            xYi4IPTnbJat2+t6BKpUsKAj4rYPenbKZXzQQkkDELDJbvdVNq6+vWZMZ2NqSQbZ
-            s4nWP8BZo4Zz3nmmqLIwQwn1Ypi4YPV6w7SSSEqPggi4ODoIz7YVb0zgSOhZTARZ
-            aMEt2LymqzF/+Hj7pPToDa9Eqnt+vhs11HWgH/fKuU6GNnVAoyTHh3GEn7sRVJse
-            MB+R/Gy0Lrxx9uAmN2odh/w2GlfSQstxXimBZ4F7tH+wRAIoWySuDBWUSefDLK+t
-            SN3K/mBk1N4VTx7os9oIlrldsjgNGLBgTGmUeh4ngN8EMiyLX7Ft5HHeGw/FtzjK
-            ppNHOrys3SoKFRGCvb9oQoi2cqDiHSJuAyFMj5Is430QzX0q1rcYxf6UyeJlvvPS
-            XgHFRQOHIEqtvsmpG+jrOk2wIROxDdqapZsWhJfXtPLpWlve+wiPCn4krSPhnksp
-            OMJgI6XdUyh40CPSiWr1H5ciEZ69DFlCGIGyem72GTbwz7Y35G7DTuWnXTIxp9M=
-            =VvIp
+            hQIMA7uy4qQr71wiAQ//U5Jhzuvq77kbMhtMoCuODu0vKVvdTGNhZDjpoUwo90Ps
+            JDFK587Yi0XRHCvuXUyyMLVkDJ29ZiXM2lNrNDrChvhIGh84RY1EGTRIqunnTp7R
+            Py/G2Xh81VeFoqt9DbOp5Vpw528hmNb1dVOvQQk9Z7yd0GbPrk7rqN5jBQlssWGC
+            AgvjAgWIz2dKar3uF91/SRU8Ny79tsNoPnRdMRkq5z89n+kMgcZQXwO1MpVKYKFA
+            cmZQNnx1+6kkcmbDFuLfAe1d83kcP6MKf5RRo6k3L5ckyA+A7mdaH44TDBXvYVlP
+            X6Pd34sroAx3aL/HV72BqvPeZUodUn4DQdXvYtR+CZFWYoLlTmluT0HOpIA2v2g1
+            ebykiwDZGm5VK9x3NlV14Z/at0sTS12Co1mipO76b+voii0CwmElNPiEY0XGe8fS
+            9aU3o1bbreAP3OpGkMTl/LWHrhI0f5VDrlFS9Ywoh+4S55gxaKcekIHy6xA6QEtZ
+            pMvo0Uk4pkReMUmQsdkfodHHwCpgNxqrWkGxTD8xghMtRScqQUAAwTL+OnFaL2XC
+            vBHTCNrb1rwfc7oCnD8FRyMyzmMJusm1m4FwsBVFHbnOEEVi0ZICY/ieYN5wU+7f
+            14A+HSIPUJFA+WeyTV1S8g9Cujr6wBLb3izQ+phjuQplyg1udCFZrzLaIK1el4nS
+            XgHMd3oLSkyx8fwLdFN7NPhTMENA/ShXT4ycdowxF+xHsdtwXbeEcYFMTn2ZcACa
+            GsCAkbIXWK5KfFZtboX4BVLpxNQ1uWc6cRi5Fs51yzu/pxLFOSeRvp57lcNi4AY=
+            =H8xW
             -----END PGP MESSAGE-----
           fp: DC6910268E657FF70BA7EC289974494E76938DDC
     encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
