@@ -12,7 +12,5 @@ resources:
   - stalwart-certificates.yaml
   - longhorn.yaml
   - longhorn-jobs.yaml
-  - openclaw-operator.yaml
-  - openclaw.yaml
   - kyverno.yaml
   - kyverno-policies.yaml
