@@ -44,6 +44,7 @@ resources:
   - utilities/dashy
   - utilities/glance
   - utilities/open-webui
+  - utilities/searxng
   # Production (public-facing websites/apps)
   - production/buildpath
   - production/saggar
