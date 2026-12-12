@@ -4,9 +4,13 @@
 # real port, so it is a LoadBalancer service on the Cilium pool IP 10.2.2.8
 # (kubernetes/system/cilium/pool.yaml), the same pattern Syncthing uses.
 image:
-    tag: "5.3.0"
+    tag: 5.3.0
 env:
     TZ: Europe/Paris
+# Images run as nobody (65534). fsGroup makes the Longhorn config volume
+# writable by that group.
+podSecurityContext:
+    fsGroup: 65534
 # Keep qBittorrent's own peer port in sync with the service port below.
 settings:
     automaticPortSetup: true
@@ -35,8 +39,8 @@ ingress:
         hosts:
             - host: qbittorrent.lan
               paths:
-                  - path: /
-                    pathType: Prefix
+                - path: /
+                  pathType: Prefix
 persistence:
     config:
         enabled: true
@@ -58,3 +62,30 @@ resources:
         memory: 256Mi
     limits:
         memory: 1Gi
+sops:
+    lastmodified: "2026-12-12T13:42:05Z"
+    mac: ENC[AES256_GCM,data:WkSh0E/ggTAJMSJbp4O+iKPIBcKlG87p4MJVjzUJXRi9A/fsL9b730zHEZv+TUVu0oMTe+pyYW3JKQ1SX+QQcZzSGw4NTCUh79+a/fVU+qSMpk2EwLYGIGAM58DibOrwiGRXL5HKh31hF22KcViBNpuWGsM4leDkWfK1i0Ro0NA=,iv:y0k0zO0aZPRV5yzpwRq3AvO8c245VeEg4owLK2LHND0=,tag:LHu1o1QT3Vjt5xDHy/u+aw==,type:str]
+    pgp:
+        - created_at: "2026-12-12T13:42:05Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA7uy4qQr71wiAQ//buWYRD45HJVA+RL9hAd8izmPwgBoaPK1qEd8z2ToJ46g
+            SVP3PHnUjRTNA7+eM1saVvA/aJ3e/bajUJ8eB6HorDNLxqE2aw11PRC1l9MbqO1U
+            fHY14u7TDbxNUJRgHrq9VefzQ0HeQGACC0cgX0i1AwVj2Iyp+IlcdLakr29GYGDF
+            og9vgG17MXBcxbdm3EacmkfUHlfJ/Tc1ksGIlCUVjJKSjfViZ8bqmCCNeut1TkjB
+            q7tnM+bAjroNrJelI/56LeOE/tZEgOaHACxF2t2it3Fi/Ce2w2v7qBPuq00FbIoY
+            otYeO3WqJ+1dwOiGrrkqJXbapx68EfcRoeGev3rThlw0iiJbJa+fdTH0uzyuA+0W
+            l+2UqJ8G3+p91+vl3lZkiqUoPMo3wowiMdYwlAMkurjSPn9AXggxBZbURLMg/iMa
+            wJF50AtxKPQjcD4ZiC/ySWZO/2wOraNt9bmrkeCPk4yxkXomM6w+oQiBBMnNqzcE
+            Xm4EYBifNgUO311yAYuewkReEKIawuGY18uvuyjXrTNfHPK0HEjRO1Cb/gjN2Nwd
+            YPS6+ut/CrrFlO4X7WAnc5bATl2po5ZxgWIHq1dW83MHlnaf4NunXhcgMnSMk2cB
+            Wav8r6MbCQNqU3gJr4n+PrvF++2HSTWLkfw0PIs4R1qVfargQ4tCBaZzcia0SDnS
+            XAHaY/s7/Rw6o1Pg8YiScJXJS4Ny+MM7XKES2K5mJQIGIGnCLIybLZe26J98Dk2l
+            RGVHGF94nM+N+2sMsKCk1eoRUUWSphThKUAonxlO6HIZAWZSpRKBwrqbN//d
+            =Yi9d
+            -----END PGP MESSAGE-----
+          fp: DC6910268E657FF70BA7EC289974494E76938DDC
+    encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
+    mac_only_encrypted: true
+    version: 3.10.2

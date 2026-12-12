@@ -3,9 +3,13 @@
 # Web UI for qBittorrent. It talks to qBittorrent's API over the cluster
 # network (http://qbittorrent.torrent.svc:8080), so it needs no peer ports.
 image:
-    tag: "4.16.4"
+    tag: 4.16.4
 env:
     TZ: Europe/Paris
+# Image runs as download (1001); fsGroup makes the Longhorn data volume
+# writable by that group.
+podSecurityContext:
+    fsGroup: 1001
     FLOOD_OPTION_RUNDIR: /data
 service:
     main:
@@ -21,8 +25,8 @@ ingress:
         hosts:
             - host: flood.lan
               paths:
-                  - path: /
-                    pathType: Prefix
+                - path: /
+                  pathType: Prefix
 persistence:
     data:
         enabled: true
@@ -35,3 +39,30 @@ resources:
         memory: 128Mi
     limits:
         memory: 512Mi
+sops:
+    lastmodified: "2026-12-12T13:42:05Z"
+    mac: ENC[AES256_GCM,data:MWCNKJud206MW+7O6IOMd2Iy2mxkaeX+QncM2zSp6QlG7Ylg96p9SFvj6kDLJ7QSrc/k9wwS1ZmVPmC0zJgA9s6nFyidYSIhuzwnTxpB68tQHMXSDmAyn7TGZYOAffNxakXC04A9v+Ea3EwphOe+7jH7sfSQeiRo4CusLVGXXDs=,iv:le3oesC3nsU5Gs9Cz86aLIelzkTxm/dlKbMAMyUL2gk=,tag:gieATKrLO4x9iiXOW8DW1Q==,type:str]
+    pgp:
+        - created_at: "2026-12-12T13:42:05Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA7uy4qQr71wiAQ/+Nko+FUNECbVpXfk3cKqJSErQyH/DuMOV2wazUI2sKNaf
+            1hBke1LBGS54/Unon6w9KOe99nKyLeluMVHXbe7cu0mQzcntERHfMDDHUFhzPb5C
+            K9O5Pmz1jjSxlWtYYO7nTfRm1V/6XUgq6ZrW9FMnWoC0iTYS1cnMFQMRCHLCJ/k8
+            x6yS4Kgn2clyVxgFClu9z/asXieBhmcc1aIdenvpV1lq1evX0gxN0A+66ESIsZu9
+            TgJBHMVxqxVeTIuRBcICod1UUoR48M2aWvkDjlitTQtPO1K+MmaI6eJycAtzVMof
+            njTJWa60Stp0J+ThIqRfbBKS3bzL0LLMwtukpyXyvnJ6b/+LF6vPYj6Nu0in6qpm
+            FRhQ6YBLOD9lgj6M9c+C4wsSejk+MZvp6QqO8FNKo9vuxoCzaoxv+Q4yq5TS8V7d
+            YqhDsCdGSNMq1VQAZxX7aNgPi71L6DKiskvf0KMW+mpHoG0orGxUgvj6H7kjYUFM
+            xGUgokAFpO15j0EdtNBw8ixNbgwZ7d7ea5l+/022eSySyYwLydG6tdtFtf5cgrSZ
+            ws4RcGlEUC/pdo944bz2W+pNYhbGjr96NpQcin4Nr+msq9mwTtWEpTMKREa5dFeT
+            zzlfVzzooFluiU0OV6fkEUECg4M+I6dznJVRJfefBnIZ1/FL0iZPGji0p7HK0D3S
+            XgFsULpuQj7ZNK5jMjeIY10yrFzVz3HMdigtexDMp0PbCYDoVY0r/SsPpJIMtiFS
+            fY1RSABwAcoEmTgq98Gg8HxVwsVMPe6I2nPXxdVwGeIPwuQxI8bShclzuNouo5Q=
+            =ZEM5
+            -----END PGP MESSAGE-----
+          fp: DC6910268E657FF70BA7EC289974494E76938DDC
+    encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
+    mac_only_encrypted: true
+    version: 3.10.2
