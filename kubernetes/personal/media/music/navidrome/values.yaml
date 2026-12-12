@@ -1,0 +1,95 @@
+# Navidrome (chart bjw-s app-template, image deluan/navidrome 0.65.0)
+#
+# Web UI at navidrome.lan through Traefik. The music library is the TrueNAS
+# export mounted read-only; only the database, cache and playlists live on a
+# Longhorn volume.
+#
+# Migration from docker: the old compose instance kept /data on the host at
+# /app/navidrome/data. Copy that directory into the config volume before
+# cutover if you want the existing users, playlists and play counts.
+defaultPodOptions:
+    # The image runs as an unprivileged user; fsGroup makes the Longhorn
+    # config volume writable.
+    securityContext:
+        fsGroup: 1000
+controllers:
+    main:
+        containers:
+            main:
+                image:
+                    repository: deluan/navidrome
+                    tag: 0.65.0
+                env:
+                    TZ: Europe/Paris
+                    ND_SCANSCHEDULE: 1h
+                    ND_LOGLEVEL: info
+                    ND_SESSIONTIMEOUT: 24h
+                    ND_BASEURL: http://navidrome.lan
+                    ND_PORT: "4533"
+                    # Traefik arrives from the pod network, not the host network.
+                    ND_REVERSEPROXYWHITELIST: 10.244.0.0/24,172.20.0.0/16,10.1.2.11/32,10.1.2.152/32
+                resources:
+                    requests:
+                        memory: 128Mi
+                    limits:
+                        memory: 512Mi
+service:
+    main:
+        ports:
+            http:
+                port: 4533
+ingress:
+    main:
+        enabled: true
+        className: traefik
+        annotations:
+            external-dns.alpha.kubernetes.io/enabled: "true"
+        hosts:
+            - host: navidrome.lan
+              paths:
+                - path: /
+                  pathType: Prefix
+persistence:
+    config:
+        enabled: true
+        type: persistentVolumeClaim
+        accessMode: ReadWriteOnce
+        storageClass: longhorn
+        size: 5Gi
+        globalMounts:
+            - path: /data
+    music:
+        enabled: true
+        type: nfs
+        server: truenas.lan
+        path: /mnt/main_storage/music
+        globalMounts:
+            - path: /music
+              readOnly: true
+sops:
+    lastmodified: "2026-12-12T14:55:38Z"
+    mac: ENC[AES256_GCM,data:5LwyD2ru38bLpUKPPguiY3FRwz8KdRkkdISw3H0l68vELPFOtWSKHL9II9z/PBaExA4lRQPss8FdSClcNhSG1gT1AQKHBLtJalrx7pPfoBZomryccNOi37qho/mrJ8wt7jjPhY5OfAzfGy7UBAYgHiMjVdZNjHPZN/T7M7v60tU=,iv:8xYSX9HZ788qzWcvKyCe+X93HHP38OvJe+VhE4mbB30=,tag:Sq1/GQm3j86CA+Xe0Pax4A==,type:str]
+    pgp:
+        - created_at: "2026-12-12T14:55:38Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA7uy4qQr71wiARAAradgeU1Xf1b2H5usgE2Xy21NGgZ+uuhIWPBeRE1IY7Y6
+            dxReyMxMm8JyxX+ATSUy6dnXbBy0gnqqBfH3LeaApdnHZip4IKTsM56rrnTA2CB6
+            GtpsN37k8fU+9/dZLTxHei30M3yvmplU2v9QDg5A9i8DPe11Z740wZso8YRAMRAR
+            QpqYEXbUKIf/e3f6Sbfrz/Yy46nZYe1ZGTVgRw7r1Kw35o7yAHQg7TYf3YMZcMHL
+            EvuQdVuiaiJlBAT1v3b2YVUJ42N5UFg5lKKOc1DPBEVP23girhnLATLhnB/aGdpB
+            MMQGoScF5ysKjjbxKr3vx6HOgaZhSsm3l3VbKiGQysPhdat7VayHg/I5SuIwqi5f
+            pOj8/bEqp79//qMv5DJ3hziA4ifMlUm9DsGwH2JiXS42sKVKdn4bIDUUIS1frj5t
+            WeM5Aq26RZieP1pD+KdYcV/6mKeBXExGpeMIcXqbo4B1dhJUu8UFSbi/ff9mmgiD
+            wFfyYW8EZpppQHxNNlFScnXXYI7V3gu4PFQpjsywkr3IPTEQKiZA161iFuT7/0x6
+            7R4u/fSd6SN7kb41rvyyo1r8C6psxwy7Ey6p6WEsYsjJ7F/l0fCfqCasO6GGQRJM
+            o4QFWQm6WlH1C2P/p3GaFpw80kGRYDtu0A9hJO9hX7a2qGnby2e+inu5Y/h63TPS
+            XgGBJNJn4xwxRdwrhFYK4dqCzvTRf/P7ZuO89bP/QO9JunBhY1UziJse8mSDdnCg
+            tLdPKZ29hdeuBz7a9zIz2Jxq9aePFmgYoBWNlG+D+iw7w95oSJOXgCNxDoAA2lY=
+            =rdqV
+            -----END PGP MESSAGE-----
+          fp: DC6910268E657FF70BA7EC289974494E76938DDC
+    encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
+    mac_only_encrypted: true
+    version: 3.10.2

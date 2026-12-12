@@ -1,0 +1,12 @@
+# bjw-s app-template: no official Navidrome chart exists, and the community
+# ones are single-maintainer repos with no published Helm repository. The
+# app-template gives the same values shape used across bjw-s charts.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: bjw-s
+  namespace: navidrome
+spec:
+  interval: 1h
+  type: oci
+  url: oci://ghcr.io/bjw-s-labs/helm
