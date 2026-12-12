@@ -1,0 +1,60 @@
+# qBittorrent (chart k8s-home-lab/qbittorrent 14.6.0, image ghcr.io/home-operations/qbittorrent)
+#
+# Web UI at qbittorrent.lan through Traefik. The peer port (6881 TCP) needs a
+# real port, so it is a LoadBalancer service on the Cilium pool IP 10.2.2.8
+# (kubernetes/system/cilium/pool.yaml), the same pattern Syncthing uses.
+image:
+    tag: "5.3.0"
+env:
+    TZ: Europe/Paris
+# Keep qBittorrent's own peer port in sync with the service port below.
+settings:
+    automaticPortSetup: true
+service:
+    main:
+        ports:
+            http:
+                port: 8080
+    bittorrent:
+        enabled: true
+        type: LoadBalancer
+        externalTrafficPolicy: Local
+        loadBalancerIP: 10.2.2.8
+        ports:
+            bittorrent:
+                enabled: true
+                port: 6881
+                protocol: TCP
+                targetPort: 6881
+ingress:
+    main:
+        enabled: true
+        ingressClassName: traefik
+        annotations:
+            external-dns.alpha.kubernetes.io/enabled: "true"
+        hosts:
+            - host: qbittorrent.lan
+              paths:
+                  - path: /
+                    pathType: Prefix
+persistence:
+    config:
+        enabled: true
+        mountPath: /config
+        storageClass: longhorn
+        size: 2Gi
+    # Staging area, not the library. Finished files get moved to
+    # /mnt/main_storage/music by hand (or later by an automation tool).
+    downloads:
+        enabled: true
+        type: custom
+        mountPath: /downloads
+        volumeSpec:
+            nfs:
+                server: truenas.lan
+                path: /mnt/main_storage/downloads
+resources:
+    requests:
+        memory: 256Mi
+    limits:
+        memory: 1Gi

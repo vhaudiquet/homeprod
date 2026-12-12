@@ -38,6 +38,7 @@ resources:
   - personal/rhema-claw
   - personal/syncthing
   - personal/media/photoprism
+  - personal/media/torrent
   - personal/notes/notesnook
   - personal/notes/obsidian-livesync
   # Utilities (generic content-agnostic tools)

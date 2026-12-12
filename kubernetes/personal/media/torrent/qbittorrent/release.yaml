@@ -1,0 +1,19 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: qbittorrent
+  namespace: torrent
+spec:
+  interval: 1m
+  chart:
+    spec:
+      sourceRef:
+        kind: HelmRepository
+        name: k8s-home-lab
+        namespace: torrent
+      chart: qbittorrent
+      version: "14.6.0"
+      interval: 1m
+  valuesFrom:
+    - kind: Secret
+      name: qbittorrent-values

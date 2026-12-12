@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: torrent
+  labels:
+    app.kubernetes.io/name: torrent
+    app.kubernetes.io/component: media-download

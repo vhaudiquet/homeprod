@@ -1,0 +1,37 @@
+# Flood (chart k8s-home-lab/flood 7.4.0, image jesec/flood 4.16.4)
+#
+# Web UI for qBittorrent. It talks to qBittorrent's API over the cluster
+# network (http://qbittorrent.torrent.svc:8080), so it needs no peer ports.
+image:
+    tag: "4.16.4"
+env:
+    TZ: Europe/Paris
+    FLOOD_OPTION_RUNDIR: /data
+service:
+    main:
+        ports:
+            http:
+                port: 3000
+ingress:
+    main:
+        enabled: true
+        ingressClassName: traefik
+        annotations:
+            external-dns.alpha.kubernetes.io/enabled: "true"
+        hosts:
+            - host: flood.lan
+              paths:
+                  - path: /
+                    pathType: Prefix
+persistence:
+    data:
+        enabled: true
+        mountPath: /data
+        accessMode: ReadWriteOnce
+        storageClass: longhorn
+        size: 1Gi
+resources:
+    requests:
+        memory: 128Mi
+    limits:
+        memory: 512Mi
