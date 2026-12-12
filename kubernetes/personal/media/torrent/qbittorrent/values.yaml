@@ -1,0 +1,93 @@
+# qBittorrent (chart k8s-home-lab/qbittorrent 14.6.0, image ghcr.io/home-operations/qbittorrent)
+#
+# Web UI at qbittorrent.lan through Traefik. The peer port (6881 TCP) needs a
+# real port, so it is a LoadBalancer service on the Cilium pool IP 10.2.2.8
+# (kubernetes/system/cilium/pool.yaml), the same pattern Syncthing uses.
+image:
+    tag: 5.3.0
+env:
+    TZ: Europe/Paris
+# Images run as nobody (65534). fsGroup makes the Longhorn config volume
+# writable by that group.
+podSecurityContext:
+    fsGroup: 65534
+# Keep qBittorrent's own peer port in sync with the service port below.
+settings:
+    automaticPortSetup: true
+service:
+    main:
+        ports:
+            http:
+                port: 8080
+    bittorrent:
+        enabled: true
+        type: LoadBalancer
+        externalTrafficPolicy: Local
+        loadBalancerIP: 10.2.2.8
+        ports:
+            bittorrent:
+                enabled: true
+                port: 6881
+                protocol: TCP
+                targetPort: 6881
+ingress:
+    main:
+        enabled: true
+        ingressClassName: traefik
+        annotations:
+            external-dns.alpha.kubernetes.io/enabled: "true"
+        hosts:
+            - host: qbittorrent.lan
+              paths:
+                - path: /
+                  pathType: Prefix
+persistence:
+    config:
+        enabled: true
+        mountPath: /config
+        storageClass: longhorn
+        size: 2Gi
+    # Staging area, not the library. Finished files get moved to
+    # /mnt/main_storage/music by hand (or later by an automation tool).
+    # The save path is set in the app (Preferences > Downloads) to /downloads
+    # and persists in the config volume. Out of the box qBittorrent saves to
+    # $HOME/Downloads, which is /config/Downloads on the 2Gi SSD volume.
+    downloads:
+        enabled: true
+        type: custom
+        mountPath: /downloads
+        volumeSpec:
+            nfs:
+                server: truenas.lan
+                path: /mnt/main_storage/downloads
+resources:
+    requests:
+        memory: 256Mi
+    limits:
+        memory: 1Gi
+sops:
+    lastmodified: "2026-12-12T14:29:17Z"
+    mac: ENC[AES256_GCM,data:xWaQKD2XZh0sZFLU7QNYlyMulGSp/bulMUOOfwiB+7dyJtLQ2+OmrNMOJyJipHUCL1jz5kG5UCf0o/uqBh4LcpZ1D+GxtADBO8/35+E82oOSf/mN6Rb9AmFOocALBkPuyM7A9VvTDdqtWzbCkCnk4bo94iHfhJwMaQFXhEG2WVk=,iv:p1YohfO2aRQTQ6eNqixmVfLeC/MYK33i1V/aeegfEgM=,tag:k0070baPiUF3xHowvbuOCA==,type:str]
+    pgp:
+        - created_at: "2026-12-12T14:29:17Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA7uy4qQr71wiAQ//f90/P/xt22Vn4o7z1UARFwK2Ik6NVUcqBb0M4Sb4TmE1
+            bzJa84p3kHVEXo8IG4q6+vrM51q0cvNPhiHW7fx4RNEI1T2toC9Zx+dtwoHJs+3D
+            A9v9wr4gXpb8b9mvMFKmUcTowvnnUip60hDGHCLRuMZmKReitR9bug2YrVP5H+ab
+            mxf0SIusif7At1/x0brRUXlsUy835SEowE08K5phz4FRld6yMPtxvedylymt8AGR
+            gEC1yVdrKpEiSZ2rWmCgOtVozJ+3wW9qZWxUbBG2TxinVk0acSRdYDZJ/TGIJ4Y2
+            0NC9GzSVr7IEtat7hE4aejAa0eIZiYndBR+pK/0XNCfhKiGQw3vIua0Bajs2yh8d
+            jFVyaJlZ9TI1exgCwxKCAudS6Ka0oQq0kFDNkkMgLn+TSw5/siWn0HonGLICk9lS
+            /fFoAsz+6apLON6ddnspgX7IfQwqT6t2sUqPRj2kTSW1zxbx7P73HMCjDi1F3Byh
+            zTRm16iuEdtyICTp4PwCDn3eGa2ZK68niWEbPdkAr/tLmbSZ+9Etie7Drnsdalh5
+            RKoujSoFjGVhcvEE41byAztc7Y8WJWENIK03WBH6gqfXIwY+t7cTrSxe12DWbyR3
+            yjleqEZpzu/QFqIqA7J+RNHCQH21EZmBnHjtVew0HksFfYOQkT/l6cF/QenT/bLS
+            XAFDQOmOQEC4x3GcI1Q1iQ+zcHfCE5SjU6mcjCkJ7IGqo9HQveNVqBMpK/LM0rE3
+            UNjy6+qJI2PRfC/rv2EDodXS75lMUaATjzMGXI13F3fprg1n7FCA9cGERglE
+            =oO09
+            -----END PGP MESSAGE-----
+          fp: DC6910268E657FF70BA7EC289974494E76938DDC
+    encrypted_regex: ^(data|stringData|.*key|.*crt|.*[Ss]ecret.*|.*[Tt]oken.*)$
+    version: 3.10.2
