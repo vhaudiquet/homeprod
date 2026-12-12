@@ -6,11 +6,11 @@ image:
     tag: 4.16.4
 env:
     TZ: Europe/Paris
+    FLOOD_OPTION_RUNDIR: /data
 # Image runs as download (1001); fsGroup makes the Longhorn data volume
 # writable by that group.
 podSecurityContext:
     fsGroup: 1001
-    FLOOD_OPTION_RUNDIR: /data
 service:
     main:
         ports:
@@ -40,27 +40,27 @@ resources:
     limits:
         memory: 512Mi
 sops:
-    lastmodified: "2026-12-12T13:42:05Z"
-    mac: ENC[AES256_GCM,data:MWCNKJud206MW+7O6IOMd2Iy2mxkaeX+QncM2zSp6QlG7Ylg96p9SFvj6kDLJ7QSrc/k9wwS1ZmVPmC0zJgA9s6nFyidYSIhuzwnTxpB68tQHMXSDmAyn7TGZYOAffNxakXC04A9v+Ea3EwphOe+7jH7sfSQeiRo4CusLVGXXDs=,iv:le3oesC3nsU5Gs9Cz86aLIelzkTxm/dlKbMAMyUL2gk=,tag:gieATKrLO4x9iiXOW8DW1Q==,type:str]
+    lastmodified: "2026-12-12T13:47:17Z"
+    mac: ENC[AES256_GCM,data:5piEtaHQH7a4ye/6C6yewMnVtBlG8KDnLdKVKQ35ICfviqJ1k7wa/uDPWBP1Wf31iGXK4xX/ZLLWCASPaNn7xjp2IyuCSg0QUDSE79+WBH41XkbwOmhOweV3ADR5mYK00UPV0a04fza0CxOHfkjujCag+i8MssHRwthQ2rhjTKQ=,iv:Vms0MqfOyqc7+f0CpQr+p20QUFNL0B849q4mvJnI34U=,tag:DDBFQSrKdCKiKgBd+Tk8Lg==,type:str]
     pgp:
-        - created_at: "2026-12-12T13:42:05Z"
+        - created_at: "2026-12-12T13:47:17Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hQIMA7uy4qQr71wiAQ/+Nko+FUNECbVpXfk3cKqJSErQyH/DuMOV2wazUI2sKNaf
-            1hBke1LBGS54/Unon6w9KOe99nKyLeluMVHXbe7cu0mQzcntERHfMDDHUFhzPb5C
-            K9O5Pmz1jjSxlWtYYO7nTfRm1V/6XUgq6ZrW9FMnWoC0iTYS1cnMFQMRCHLCJ/k8
-            x6yS4Kgn2clyVxgFClu9z/asXieBhmcc1aIdenvpV1lq1evX0gxN0A+66ESIsZu9
-            TgJBHMVxqxVeTIuRBcICod1UUoR48M2aWvkDjlitTQtPO1K+MmaI6eJycAtzVMof
-            njTJWa60Stp0J+ThIqRfbBKS3bzL0LLMwtukpyXyvnJ6b/+LF6vPYj6Nu0in6qpm
-            FRhQ6YBLOD9lgj6M9c+C4wsSejk+MZvp6QqO8FNKo9vuxoCzaoxv+Q4yq5TS8V7d
-            YqhDsCdGSNMq1VQAZxX7aNgPi71L6DKiskvf0KMW+mpHoG0orGxUgvj6H7kjYUFM
-            xGUgokAFpO15j0EdtNBw8ixNbgwZ7d7ea5l+/022eSySyYwLydG6tdtFtf5cgrSZ
-            ws4RcGlEUC/pdo944bz2W+pNYhbGjr96NpQcin4Nr+msq9mwTtWEpTMKREa5dFeT
-            zzlfVzzooFluiU0OV6fkEUECg4M+I6dznJVRJfefBnIZ1/FL0iZPGji0p7HK0D3S
-            XgFsULpuQj7ZNK5jMjeIY10yrFzVz3HMdigtexDMp0PbCYDoVY0r/SsPpJIMtiFS
-            fY1RSABwAcoEmTgq98Gg8HxVwsVMPe6I2nPXxdVwGeIPwuQxI8bShclzuNouo5Q=
-            =ZEM5
+            hQIMA7uy4qQr71wiAQ//Rfo68VIRJ4N8H8MsWZnC8rZ1qnI2Msb4Xz+NBMhs3BYg
+            6RLVhSIAeSoOAagaHv9U2Gpv979OxeIMNGjFvMNWgSvuNr3IINMi+cH49bgn8Pvi
+            X4qEuZ7T4Y/oem9LyWnDqfPg2uPWH0PvJJuQXENFF1OQW/uZiv/XVXquGpnfTXVB
+            AruWQIq6Aq1oGAS3Jpj5axZRm5QcqwY5usirNkWw+4YO/tA7M/3iIpoygmlmoNFh
+            ClbShP+/jcY8E6QmBBO6bcQfwPKxaaIEDFi9ta/YPT+rBr1/XG8/RSildvlPM04a
+            xpayoc7ETBJymvCRq1dIbgUSOXiJhsb6nL9A8sNBaEXiU3mdJIPFInXfPWyiAwYO
+            nRwrIye2vDC6VZ015m7ouXMzgcibDOHoCmx4zr1TiSYhdGpvOwpyrQIjM7SHgkiy
+            a2m2x0/KIJBnhnpfcSxlIvQHHjVZGZfhdnkxUBTS06SF4KW17gX+OODy9wtFAS7x
+            vifNWbl7TtVXWFP7Io7WsezGr8uv84A3+UIExvz9Y11YDAk1zwjAK0HWkbKtqhpb
+            Mx2qzDI1Lkrp81FZHvLZGmqulcHZp2+5CIwilaXmwkfJNVB8e8TaEy2vhxDBy1hQ
+            L4hIEFOOo/7p+02vRK3yR6S1Vbgn2NUUw5Vrkf3FtoblbUAdeuvS2S2aYnfxa2DS
+            XAHyn4R6XwX+UCEP6+9JLJaPB80lKvbnMkDouH6NZFJp6Ra1Tblx1G8rQJjykosL
+            5eWKdaiyy8JQTo3KV2UVdGembOwP0rwl54/zeV6UKc9vf0p24XEfytjRG0GW
+            =ASnj
             -----END PGP MESSAGE-----
           fp: DC6910268E657FF70BA7EC289974494E76938DDC
     encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
