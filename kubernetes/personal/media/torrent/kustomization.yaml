@@ -6,3 +6,4 @@ resources:
   - repository.yaml
   - qbittorrent
   - flood
+  - prowlarr

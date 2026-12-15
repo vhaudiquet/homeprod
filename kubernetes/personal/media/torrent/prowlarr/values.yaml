@@ -1,0 +1,70 @@
+# Prowlarr (chart k8s-home-lab/prowlarr 6.0.0, image ghcr.io/home-operations/prowlarr)
+#
+# Indexer manager for the *arr stack. Web UI at prowlarr.lan through Traefik.
+# It talks to download clients (qBittorrent at qbittorrent.torrent.svc:8080)
+# over the cluster network, so it needs no extra ports or shares.
+image:
+    # The chart's appVersion (3.0.2) has no upstream tag; 2.1.5.5216 is the
+    # newest published image.
+    tag: 2.1.5.5216
+env:
+    TZ: Europe/Paris
+# Image runs as nobody (65534). fsGroup makes the Longhorn config volume
+# writable by that group.
+podSecurityContext:
+    fsGroup: 65534
+service:
+    main:
+        ports:
+            http:
+                port: 9696
+ingress:
+    main:
+        enabled: true
+        ingressClassName: traefik
+        annotations:
+            external-dns.alpha.kubernetes.io/enabled: "true"
+        hosts:
+            - host: prowlarr.lan
+              paths:
+                - path: /
+                  pathType: Prefix
+persistence:
+    config:
+        enabled: true
+        mountPath: /config
+        accessMode: ReadWriteOnce
+        storageClass: longhorn
+        size: 1Gi
+resources:
+    requests:
+        memory: 128Mi
+    limits:
+        memory: 512Mi
+sops:
+    lastmodified: "2026-12-15T22:21:42Z"
+    mac: ENC[AES256_GCM,data:zlBjTqWtIJiy89GAuIMZGcfk/XDn8ZVgiRoCp9oxtzp+3g1jFRegV4wUEB+GP6+opIybjo9x0bzF6w62MwZnH6Q/HyIaq8ZJs8dRrKxkimCaYYtSLz2SAeELHNZAX7X2v780Ngjk7xazgPxrAQpAOgkj+JapBoU/3EZJmp/474I=,iv:ldgioYKFu6gMqpLejKJjCn7uprBkRS+aWwVKeTfVLnA=,tag:4EaVGpvln+L8hDoI9dDhrw==,type:str]
+    pgp:
+        - created_at: "2026-12-15T22:21:42Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA7uy4qQr71wiAQ/+LCN5xq3Rs3le5FyivFt+O7RjtjxK8In6Hclmy4X3i6Dl
+            H4E5bhs+rE8mRLKTBRZvvWu1Xea7TmEoDgbP1qxhBDcFrqp42k/EcPWvRyUh1SIn
+            dCe262ru1v6ENFuffngLYIVkwKF5RfrMnDKxVGMm/3Xn0jLLx/zvCuumIWUyjrlT
+            /yRIxd+n7dJtOKRqpWuilkkrS+zVjvLBTybNC5KYrlEFOKeHlR69PE9FgR9EXiSf
+            zj4U6jvGXe/zGdH7ZKW3rHus1LYMOflH4U9JA97C3oc+SSOE/qQ1HLQrZJL/RCvh
+            GJkk/nRkEYv3tbU4DnXLfaJqpHKRVvh4LZAGNvMZ40OBF+uiNtKGXRun7NLOIZbS
+            SyDlS2SgZUGhQy3jJjCyen4PJccu92SZbzMRDezlkycuew355lu6JUqi6RZdU4zD
+            1157/+fAV/FV1onleBSwfTXHjcUoKAkm5XlT7MZYroD4IZvHx7mM/JAY1fHzMJcM
+            vrJyOmG3IbB1JYNxNWrAQ6iliiGrBjr/35g/YCLXO4ykFrBildbTmGvyKQ43Eh2r
+            bVi0GY0EqC3UzFVlVq8X8/ZM5mLK/6y1OJfWT59nsKKRVBBryXB67hSDxnXmAr7R
+            O4dDQz8QcDRTsRn0s/sJIhlBfzRb/OA90Xdk3yGdYijTddE80Zq2bVtya6H4FkzS
+            XgHiIyq5Mru6YwfJfcAdfHjtWD7K+16uySsgZ9ciy+d1YZ4bjT8S2kfVuqGwecU3
+            kcgapiH7/g060TR8hh+m8OUY4aFsmH2cRmEo350ce2CKdhMP/Bgz+5UNSy5uwr8=
+            =dMmT
+            -----END PGP MESSAGE-----
+          fp: DC6910268E657FF70BA7EC289974494E76938DDC
+    encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
+    mac_only_encrypted: true
+    version: 3.10.2
