@@ -90,11 +90,6 @@ wizarr:
   branch: main
   compose_file: docker/personal/media/films-series/wizarr/docker-compose.yml
 
-navidrome:
-  repo: homeprod
-  branch: main
-  compose_file: docker/personal/media/music/navidrome/docker-compose.yml
-
 tubearchivist:
   repo: homeprod
   branch: main

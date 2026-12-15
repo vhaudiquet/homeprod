@@ -1,0 +1,76 @@
+# Aurral (chart t-v/aurral 0.1.9, image ghcr.io/lklynet/aurral 3.4.0)
+#
+# Music discovery and download manager. Web UI at aurral.lan through
+# Traefik (plain Ingress in ingress.yaml: the chart renders a Gateway API
+# HTTPRoute, which this cluster has no CRDs for).
+#
+# Runs rootless as 1000:1000, the default the image documents through
+# PUID/PGID. /config is a Longhorn volume for the SQLite database; /data is
+# the downloads share, where Aurral keeps its Library folder
+# (/data/downloads/aurral). The music library is mounted read-only for
+# indexing only, never modified.
+image:
+    repository: ghcr.io/lklynet/aurral
+    tag: 3.4.0
+# SQLite: two pods on the database during a rolling update risk corruption.
+strategyType: Recreate
+env:
+    - name: TZ
+      value: ENC[AES256_GCM,data:wFEpfGSwLcJ9hfuZ,iv:HH22EMguyOCj6dibK+NUXuH0V/ppPI22V0ZPZwjo3Hw=,tag:pciT558jTxe4fO89nzijWQ==,type:str]
+    - name: PUID
+      value: ENC[AES256_GCM,data:ejT2QQ==,iv:wFlWGa4feVDk41qDRJNsKDj2KGtuGHAEf0jP6ek2DoY=,tag:fwFxjqTP8Qn3PJjcB+OuKg==,type:str]
+    - name: PGID
+      value: ENC[AES256_GCM,data:ZbVdqw==,iv:7tQTTj+ONfmcbRGnOy4k/6cp2DGzumzxukCKfzP35UM=,tag:DbFWypu+MoiO+9+4/jHgRw==,type:str]
+persistence:
+    data:
+        enabled: true
+        mountPath: /config
+        type: persistentVolumeClaim
+        storageClass: longhorn
+        size: 5Gi
+    downloads:
+        enabled: true
+        mountPath: /data
+        type: persistentVolumeClaim
+        storageClass: nfs-csi
+        size: 100Gi
+    music:
+        enabled: true
+        mountPath: /music
+        readOnly: true
+        type: persistentVolumeClaim
+        storageClass: nfs-csi
+        size: 10Gi
+resources:
+    requests:
+        cpu: 75m
+        memory: 896Mi
+    limits:
+        memory: 1536Mi
+sops:
+    lastmodified: "2026-12-15T21:35:58Z"
+    mac: ENC[AES256_GCM,data:wBheYj6eS+6/XXL4XX/oZSkFVTQoPnT/3SLM/vaA3TDbGEp96jZI9L4mcqYgUn0RGQWoAlAdJiDBGcmnAa/nz318iF5jxFb/woJphqmA0289AMfIkRiFD1Now+NjqAX7LD8jS1hJCy3on6ia53RRut2FPhSpCQCISfrVVuxLQVw=,iv:r5pAUSxJydM8MqiH6unUbgeL6FPKXz/pYOTarpFNpaM=,tag:9sXZmAAPlayzZ9XcyLHM4Q==,type:str]
+    pgp:
+        - created_at: "2026-12-15T21:35:58Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA7uy4qQr71wiAQ//Y+mbRgbGnAEeNAvgd+3QQge0Fj4/SFx3m8zGROavVFJa
+            PrwPJGk8uXkgT0urgciCEyA/Hxp9Nsb2UDstAsU6JIvZRd1To00uIPQbueTgv3ey
+            2mXwgQjSoJg5DRe0L6Ynd29u+1Mblqwdm6lqcbSgiVSmf/yyNBL/Q3pnD4g2uF6X
+            7jSIBsbw29KsrgTATLd/nx11rdoketWDUcAV2gnrUFanW4qysr3ingYf240WFEic
+            QHu+tvFvmCxSYcfUoS8rUdSvhhmTMqHaatgWIiRPpClLy9JDYi6uWKm/rZBYgw2b
+            90kscI76+1uzkzca3pDqGsXpNjs0v4QGetnhjlC6aZsiGfY/+KGxs4l0SryTl13x
+            RMKMSm7Qic5wC1c0EzZPvzq/+dDa2yMF/8sBG+uEeD4BIsoLz6zsdF/pxgREI1HQ
+            ui3ADUR6tqLSFG/O6qavwL2+mnnq/7rtZGxFLzJwlpSnpYY62jrCgFQdldWvquEZ
+            UfenP3IM/gRXBIkXQeh4A0EjxMWPRSAlBtYQF5ZF8qG6ZGS+spWdk/zMqo4QxTwo
+            60YWoDV6qqSNFIBfl7ywtz+FGsuvgY3zodhHQDg+oBirHxvDmkaQY6aHHFphZqHS
+            Rr5mFAAn3I509WQVzqpNCRN5jklM8oTFBBAzlePVHI2EGo+DSX/fGDn/W7L69ovS
+            XgFHleop4//KnSamtUTKquTq3pBHA1963aq30UySQQv2vSkBPfe2K09HSe79L7ay
+            nZgsJ58ODgL9lLgS4AUwEdhkxxR9wwpuIp+bMEkIeWRoKugF+sHC0Wtbb1PMRHg=
+            =u7sh
+            -----END PGP MESSAGE-----
+          fp: DC6910268E657FF70BA7EC289974494E76938DDC
+    encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
+    mac_only_encrypted: true
+    version: 3.10.2

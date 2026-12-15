@@ -37,6 +37,7 @@ resources:
   - personal/radicale
   - personal/rhema-claw
   - personal/syncthing
+  - personal/media/music/aurral
   - personal/media/music/navidrome
   - personal/media/photoprism
   - personal/media/torrent

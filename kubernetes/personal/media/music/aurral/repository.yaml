@@ -1,0 +1,12 @@
+# t-v charts: the only community Aurral chart (bjw-s-labs/helm and
+# k8s-home-lab/helm-charts have none). It builds on the bjw-s "common"
+# library, the same base as app-template.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: t-v
+  namespace: aurral
+spec:
+  interval: 1h
+  type: oci
+  url: oci://ghcr.io/t-v/charts

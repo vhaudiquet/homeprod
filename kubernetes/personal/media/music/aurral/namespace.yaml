@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aurral
+  labels:
+    app.kubernetes.io/name: aurral
+    app.kubernetes.io/component: music-discovery

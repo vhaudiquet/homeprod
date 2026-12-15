@@ -1,0 +1,22 @@
+# The t-v chart's "ingress" is a Gateway API HTTPRoute, and the cluster has
+# no Gateway API CRDs or controller. This plain Ingress gives aurral.lan
+# through Traefik, the same way Navidrome does.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aurral
+  annotations:
+    external-dns.alpha.kubernetes.io/enabled: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: aurral.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: aurral
+                port:
+                  name: http
