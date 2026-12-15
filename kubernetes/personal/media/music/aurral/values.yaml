@@ -16,11 +16,11 @@ image:
 strategyType: Recreate
 env:
     - name: TZ
-      value: ENC[AES256_GCM,data:wFEpfGSwLcJ9hfuZ,iv:HH22EMguyOCj6dibK+NUXuH0V/ppPI22V0ZPZwjo3Hw=,tag:pciT558jTxe4fO89nzijWQ==,type:str]
+      value: ENC[AES256_GCM,data:5dD2NCdfQooVM9rd,iv:f/InacA5oJJcbvO1PEk7JvhBnh5/mgc8bv826u9b0qs=,tag:FdS3B4A5MnloExLSyH+heA==,type:str]
     - name: PUID
-      value: ENC[AES256_GCM,data:ejT2QQ==,iv:wFlWGa4feVDk41qDRJNsKDj2KGtuGHAEf0jP6ek2DoY=,tag:fwFxjqTP8Qn3PJjcB+OuKg==,type:str]
+      value: ENC[AES256_GCM,data:p9yHZg==,iv:kwHF2kDwU8r4bCsYahoTZAn31pJo6ofBoZXplo6n6YI=,tag:Bec5riBdhumgAq3SJHdRIA==,type:str]
     - name: PGID
-      value: ENC[AES256_GCM,data:ZbVdqw==,iv:7tQTTj+ONfmcbRGnOy4k/6cp2DGzumzxukCKfzP35UM=,tag:DbFWypu+MoiO+9+4/jHgRw==,type:str]
+      value: ENC[AES256_GCM,data:RYfRBw==,iv:eosVzKB6HsuT0YhDfP0Xicyr3DbGO3ujpqy0qAVgi3U=,tag:gzDQjEe0Z+w3J968A42FSg==,type:str]
 persistence:
     data:
         enabled: true
@@ -28,19 +28,23 @@ persistence:
         type: persistentVolumeClaim
         storageClass: longhorn
         size: 5Gi
-    downloads:
-        enabled: true
-        mountPath: /data
-        type: persistentVolumeClaim
-        storageClass: nfs-csi
-        size: 100Gi
-    music:
-        enabled: true
-        mountPath: /music
-        readOnly: true
-        type: persistentVolumeClaim
-        storageClass: nfs-csi
-        size: 10Gi
+# /data and /music are inline NFS mounts, the same pattern as qBittorrent
+# and Navidrome, not provisioned PVCs.
+volumes:
+    - name: downloads
+      nfs:
+        server: truenas.lan
+        path: /mnt/main_storage/downloads
+    - name: music
+      nfs:
+        server: truenas.lan
+        path: /mnt/main_storage/music
+volumeMounts:
+    - name: downloads
+      mountPath: /data
+    - name: music
+      mountPath: /music
+      readOnly: true
 resources:
     requests:
         cpu: 75m
@@ -48,27 +52,27 @@ resources:
     limits:
         memory: 1536Mi
 sops:
-    lastmodified: "2026-12-15T21:35:58Z"
-    mac: ENC[AES256_GCM,data:wBheYj6eS+6/XXL4XX/oZSkFVTQoPnT/3SLM/vaA3TDbGEp96jZI9L4mcqYgUn0RGQWoAlAdJiDBGcmnAa/nz318iF5jxFb/woJphqmA0289AMfIkRiFD1Now+NjqAX7LD8jS1hJCy3on6ia53RRut2FPhSpCQCISfrVVuxLQVw=,iv:r5pAUSxJydM8MqiH6unUbgeL6FPKXz/pYOTarpFNpaM=,tag:9sXZmAAPlayzZ9XcyLHM4Q==,type:str]
+    lastmodified: "2026-12-15T21:39:01Z"
+    mac: ENC[AES256_GCM,data:ixxU9hmXA8kUKb2pPe1hWJgpEOjcZLbjA5YdS41Z/I6mpe3AOZXrQmBTmBgJ5/t2h4Em/IuBtEDn4Wj9mt9DJ8ooZcWPZWAWY4A3jZwqElpAMgiiaMoba7y1Oj1OL3WxnJk1cYSt4vb6fy6It9O4/ld7gC9cCANoXOLUlt9GqKs=,iv:Z28Xetml6WnzAisUOB5fjTTD7H1HPsJ6sn/YoqfxdlY=,tag:JCzEbE/1KJJmFx+xubb0jw==,type:str]
     pgp:
-        - created_at: "2026-12-15T21:35:58Z"
+        - created_at: "2026-12-15T21:39:01Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hQIMA7uy4qQr71wiAQ//Y+mbRgbGnAEeNAvgd+3QQge0Fj4/SFx3m8zGROavVFJa
-            PrwPJGk8uXkgT0urgciCEyA/Hxp9Nsb2UDstAsU6JIvZRd1To00uIPQbueTgv3ey
-            2mXwgQjSoJg5DRe0L6Ynd29u+1Mblqwdm6lqcbSgiVSmf/yyNBL/Q3pnD4g2uF6X
-            7jSIBsbw29KsrgTATLd/nx11rdoketWDUcAV2gnrUFanW4qysr3ingYf240WFEic
-            QHu+tvFvmCxSYcfUoS8rUdSvhhmTMqHaatgWIiRPpClLy9JDYi6uWKm/rZBYgw2b
-            90kscI76+1uzkzca3pDqGsXpNjs0v4QGetnhjlC6aZsiGfY/+KGxs4l0SryTl13x
-            RMKMSm7Qic5wC1c0EzZPvzq/+dDa2yMF/8sBG+uEeD4BIsoLz6zsdF/pxgREI1HQ
-            ui3ADUR6tqLSFG/O6qavwL2+mnnq/7rtZGxFLzJwlpSnpYY62jrCgFQdldWvquEZ
-            UfenP3IM/gRXBIkXQeh4A0EjxMWPRSAlBtYQF5ZF8qG6ZGS+spWdk/zMqo4QxTwo
-            60YWoDV6qqSNFIBfl7ywtz+FGsuvgY3zodhHQDg+oBirHxvDmkaQY6aHHFphZqHS
-            Rr5mFAAn3I509WQVzqpNCRN5jklM8oTFBBAzlePVHI2EGo+DSX/fGDn/W7L69ovS
-            XgFHleop4//KnSamtUTKquTq3pBHA1963aq30UySQQv2vSkBPfe2K09HSe79L7ay
-            nZgsJ58ODgL9lLgS4AUwEdhkxxR9wwpuIp+bMEkIeWRoKugF+sHC0Wtbb1PMRHg=
-            =u7sh
+            hQIMA7uy4qQr71wiAQ//UM4o/kBPUYpmpkLAjnp02iO4FXyzfqLK/F9Bq922jgpG
+            gIhPCB5Zc8FTdUsSJVoPdssGtVbNouacE2GeysgO0A3moTsS06GlWbNjJdaGvx7b
+            j9fOtbmRmrNfQ+0R+pIM5ANIoe9ACcIPWbFAwYI2tGXDLnydSK4lO6fU7BDZq2qe
+            e2vBuLm+6UvcfauLGwSnrnTk89vr9Kq6ObJ+Vm1n6Wn2c2z9dBQkpxLUB4fitMD8
+            qmXOYylIaPYOHwEk4KThxD1tLF9009DvAivvULWC/E3ykYGCKyQfaxzdyUHA234W
+            zX1lBfU1hR4cNAvpqlVJIp31kVstlpWIqXYHsT5Tk1FMxkysTTU7sg+cdUVQcGB6
+            LnMzIGf5JuqszckmrwV8CDP9SFdFC452v9SZXFfPUTwcgI4DJEjYqUM/BzpcXx+c
+            n6CKYtsIowt0hFtwPqEAlYqkbbrxaApORmV3fIjQbh/rscWwkWTgWVb3FoSSkWk0
+            jqnYmw74gGLpetY2cmnHWenPzb7QMj1Escod9w2aPHtA9HWjbk7iTpRk8yD6u4j6
+            aA5m7mAJy4d9j7KxxS/bl9DhUku8hdhhoeXJrAR4lagqgtaxQwbntzeMGRnlDL9Q
+            Ys3G9YN0bdJCD45gtqKNWGG37KcCtFT9MqXUHnkqslOguULsUY3BlfJm+8bntDTS
+            XgHJgA8T82uAT3pP4S3QJsZLVpPc/L4ws9jF9LwmyWUOLjUhIE0m5o0whED+h/Py
+            r3F4D2wjk5r5CIpsFD3ZFqwgyN0XJrnW0hdVAiebr9xjD+5MjfP6Kxn2z96V/qI=
+            =O0T9
             -----END PGP MESSAGE-----
           fp: DC6910268E657FF70BA7EC289974494E76938DDC
     encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
