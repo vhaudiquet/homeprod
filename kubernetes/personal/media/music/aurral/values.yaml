@@ -16,11 +16,16 @@ image:
 strategyType: Recreate
 env:
     - name: TZ
-      value: ENC[AES256_GCM,data:5dD2NCdfQooVM9rd,iv:f/InacA5oJJcbvO1PEk7JvhBnh5/mgc8bv826u9b0qs=,tag:FdS3B4A5MnloExLSyH+heA==,type:str]
+      value: ENC[AES256_GCM,data:AjoPS8ArxFUlhMo1,iv:ioBTjxBmsinsjkmnqYGt5przrNkCWEYgXLkUwgH+wI4=,tag:vatucfhSM80wq2Tm6TIqgw==,type:str]
     - name: PUID
-      value: ENC[AES256_GCM,data:p9yHZg==,iv:kwHF2kDwU8r4bCsYahoTZAn31pJo6ofBoZXplo6n6YI=,tag:Bec5riBdhumgAq3SJHdRIA==,type:str]
+      value: ENC[AES256_GCM,data:Wz8uag==,iv:nXTA0e77cey+i3yi4c6U6JNUiBB1WsfQ71ZxShSDpyc=,tag:lEQRdLKpiBbTe6UoGECLgg==,type:str]
     - name: PGID
-      value: ENC[AES256_GCM,data:RYfRBw==,iv:eosVzKB6HsuT0YhDfP0Xicyr3DbGO3ujpqy0qAVgi3U=,tag:gzDQjEe0Z+w3J968A42FSg==,type:str]
+      value: ENC[AES256_GCM,data:Wzo7qQ==,iv:AUN25k5fKn/janbnfn0HIDF+3ma/ZB2/TR21yso7tlc=,tag:yI5diFo8cZo9HzG8/0FuHQ==,type:str]
+    # qBittorrent reports /downloads (its mount of the downloads share);
+    # Aurral sees the same share at /data. The settings UI form does not
+    # persist mappings, so they come from the env var instead.
+    - name: PATH_MAPPINGS
+      value: ENC[AES256_GCM,data:QoSJdXJ4Ctiuoyi3vm6pSSlsCy22rti/uhaVgA==,iv:ncawHmgbDd2dEcO0dBupxxBo++UK4rJIVgMJqGda/oE=,tag:+lRrXKI3JqIQps974jWyDA==,type:str]
 persistence:
     data:
         enabled: true
@@ -52,27 +57,27 @@ resources:
     limits:
         memory: 1536Mi
 sops:
-    lastmodified: "2026-12-15T21:39:01Z"
-    mac: ENC[AES256_GCM,data:ixxU9hmXA8kUKb2pPe1hWJgpEOjcZLbjA5YdS41Z/I6mpe3AOZXrQmBTmBgJ5/t2h4Em/IuBtEDn4Wj9mt9DJ8ooZcWPZWAWY4A3jZwqElpAMgiiaMoba7y1Oj1OL3WxnJk1cYSt4vb6fy6It9O4/ld7gC9cCANoXOLUlt9GqKs=,iv:Z28Xetml6WnzAisUOB5fjTTD7H1HPsJ6sn/YoqfxdlY=,tag:JCzEbE/1KJJmFx+xubb0jw==,type:str]
+    lastmodified: "2026-12-15T23:37:26Z"
+    mac: ENC[AES256_GCM,data:2T5vZxVdhnbk3TMLpbVcvcTwUDLVkhpJnOrvLHwqk3qRNtOd8Ilg7KdmAT1cUJArjUGdxSdimhGwqzwNG9CBNCFnDJ+KjYOZjaBbc4GhEZiIXjywNVphIJvg2yOcSqaXSEpIIleYt7V0xd0Zeakee2ViguOScfs+6Lt6oo0XUc4=,iv:Q4E+LvlbQwtm2qc8QK4uFRmWfP8T2OF4847XweqCFCQ=,tag:GoHQCwLBbWsg+awDUtu07w==,type:str]
     pgp:
-        - created_at: "2026-12-15T21:39:01Z"
+        - created_at: "2026-12-15T23:37:26Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hQIMA7uy4qQr71wiAQ//UM4o/kBPUYpmpkLAjnp02iO4FXyzfqLK/F9Bq922jgpG
-            gIhPCB5Zc8FTdUsSJVoPdssGtVbNouacE2GeysgO0A3moTsS06GlWbNjJdaGvx7b
-            j9fOtbmRmrNfQ+0R+pIM5ANIoe9ACcIPWbFAwYI2tGXDLnydSK4lO6fU7BDZq2qe
-            e2vBuLm+6UvcfauLGwSnrnTk89vr9Kq6ObJ+Vm1n6Wn2c2z9dBQkpxLUB4fitMD8
-            qmXOYylIaPYOHwEk4KThxD1tLF9009DvAivvULWC/E3ykYGCKyQfaxzdyUHA234W
-            zX1lBfU1hR4cNAvpqlVJIp31kVstlpWIqXYHsT5Tk1FMxkysTTU7sg+cdUVQcGB6
-            LnMzIGf5JuqszckmrwV8CDP9SFdFC452v9SZXFfPUTwcgI4DJEjYqUM/BzpcXx+c
-            n6CKYtsIowt0hFtwPqEAlYqkbbrxaApORmV3fIjQbh/rscWwkWTgWVb3FoSSkWk0
-            jqnYmw74gGLpetY2cmnHWenPzb7QMj1Escod9w2aPHtA9HWjbk7iTpRk8yD6u4j6
-            aA5m7mAJy4d9j7KxxS/bl9DhUku8hdhhoeXJrAR4lagqgtaxQwbntzeMGRnlDL9Q
-            Ys3G9YN0bdJCD45gtqKNWGG37KcCtFT9MqXUHnkqslOguULsUY3BlfJm+8bntDTS
-            XgHJgA8T82uAT3pP4S3QJsZLVpPc/L4ws9jF9LwmyWUOLjUhIE0m5o0whED+h/Py
-            r3F4D2wjk5r5CIpsFD3ZFqwgyN0XJrnW0hdVAiebr9xjD+5MjfP6Kxn2z96V/qI=
-            =O0T9
+            hQIMA7uy4qQr71wiAQ/8D4AlYGmunJISiskcGV14PfK5YIA7LARRmFKjK+jV/8oY
+            PuCSx2qKUeemLhnhSq+gbIjf8whCNPyCTIk1LHqZ3xdKg5d3uGzUU2Ph6z6PSL9k
+            cyVs2+Cy1961ZZPdWLF4NO8OWBlmrHSbHBsEHZiZw6se0Xi4BVJRx1y5fa5MZkbU
+            SGlW8Jx7cbB5p+oapXeZztSQTDDaSwDC+HlGmOth7UJnMqihJANi992s/zY7//XY
+            zpy1U14xEWr2S1THMZkO/CcEuVLRb8QivB+8/ZwLqo+RUk0iEWrJYcBF7ZzeCeZY
+            bVq/BSzSInlla8WM4gOMKcOr6oB8PtM4Bf9R3GNJl/MYNe4/6+CjvFpGL5yYF0Gp
+            P/M0QYI6OArtI8f8auT4IdkfXlhjMaQWXvaTuPGy/mQ5r4Z1nl4JTfHs9IOH/W4t
+            1dCV9ub4EHNHhTIjwUkqwL8DHrdtIGm4tuGlhycW5brcOzTmiVJHLd4v3t+lwYTJ
+            sUArf1V0TJJMc+dyRFlsK58uQfwP5X2/dtld1FN2NrQAe6et4TLTsiz0Wv7h5g+V
+            zLItd4I6ASWWobwuaUqM48Ap40GB1CEPt3G11z7fiS+Ex6SEI2u0vOL0clvJg6oR
+            3/K1Lh63F+U09mQiEbRGYlhzaZ5hiLpQgcLcU0iPlrnth48sSeNmJeLZTLu53O7S
+            XgGfb22rhzcxPcCY2y3DRkgsxnqoYtLbhmVDsUNuJLyFFcfqKUzMhQ3nWMqGpF9I
+            4cDmw6abDS9m39aGsBmqYsvCnuQC62jxGGWTeBM/JySq+s1BQXa9Z4m9imwxz3g=
+            =Sptg
             -----END PGP MESSAGE-----
           fp: DC6910268E657FF70BA7EC289974494E76938DDC
     encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
