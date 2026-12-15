@@ -23,14 +23,14 @@ config:
     # The Android release channel publishes itself: the daemon pulls the
     # newest CI artifact out of the forge and stages it into
     # android_release_root — on boot (a redeploy follows every main push)
-    # and on POST /v1/android/publish. `debug` is the channel a phone
-    # installed over adb accepts; a release-signed install wants
-    # `release` instead. The credential is the accounts store's gitea
-    # account for the host (no secret belongs in this file).
+    # and on POST /v1/android/publish. `release` is the release-signed
+    # build the phone accepts (a debug-signed install would want `debug`
+    # instead). The credential is the accounts store's gitea account for
+    # the host (no secret belongs in this file).
     android_publish:
         host: https://git.vhaudiquet.fr
         repo: vhaudiquet/rhema-claw
-        variant: debug
+        variant: release
 # The chart's own ingress, rendered from these values. Plain HTTP on
 # purpose: kosmos.lan is LAN-internal and token-auth-only, like every
 # other .lan surface here (no TLS story for .lan hosts).
