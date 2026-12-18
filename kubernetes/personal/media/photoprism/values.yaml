@@ -29,7 +29,7 @@ persistence:
     config:
         enabled: true
         mountPath: /photoprism/storage
-        size: 10Gi
+        size: 30Gi
     originals:
         enabled: true
         type: nfs
