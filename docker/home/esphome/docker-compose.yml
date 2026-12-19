@@ -1,6 +1,6 @@
 services:
   esphome:
-    image: ghcr.io/esphome/esphome:2026.11.2
+    image: ghcr.io/esphome/esphome:2026.12.1
     ports:
       - "6052"
     networks:
