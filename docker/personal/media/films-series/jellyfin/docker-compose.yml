@@ -1,6 +1,6 @@
 services:
   jellyfin:
-    image: jellyfin/jellyfin:2026113016
+    image: jellyfin/jellyfin:2026122112
     container_name: jellyfin
     networks:
       - default
