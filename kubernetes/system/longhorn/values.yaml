@@ -17,6 +17,7 @@ defaultSettings:
     # taint` syntax), not via per-component `tolerations` blocks.
     #
     taintToleration: node-role.kubernetes.io/control-plane:NoSchedule
+    storageReservedPercentageForDefaultDisk: 25
 persistence:
     defaultClass: true
     defaultClassReplicaCount: 1
@@ -70,8 +71,8 @@ defaultBackupStore:
     # Poll the backup target every 5 minutes for new/removed backups.
     pollInterval: 300
 sops:
-    lastmodified: "2026-08-26T19:28:05Z"
-    mac: ENC[AES256_GCM,data:afotIAcIgyM9YUDnvMJEVQqG2GG5+x14vbBdzg1wb2nYvJEQmLF6QRXhi7xhU59xIk7aPC+EuZmaXITc7jRJdgmr+4ovyEA0ajaRhLh22Zvhwg/WwtSOTx21PLQ8TqnKyCT+Qg/XfHimefkJM5LN09ZcmlBfAn6ycUo2rjTafho=,iv:+2UW9Ozwaezz8U/WnmcDFkKnl5HWePnWrgM++fqup1A=,tag:OlJi69lRHdWMyZXDqKUU9g==,type:str]
+    lastmodified: "2026-12-27T13:44:47Z"
+    mac: ENC[AES256_GCM,data:Wyq5OtfPLzTfui608UX4cyr16vyg0N3H1+SulWvMQ8Rjvp9wMgJgYaP7/b+JTqK2o4UNDHBowYxy0S+rrIgXQBWaKjce9O/YHAgZ/Uq0f8YnxTbYa51BkTDCPrCTbyIpYDK1zeorS5TjdVMOg/PT+bTq3MCvLROQ5Y5fFfD/ors=,iv:qhQpzogQpm0cAqeuttX3FClWBS9CJGne+6AyygTJqD8=,tag:klmMmexR71Z2s4G2CiibZg==,type:str]
     pgp:
         - created_at: "2026-08-26T19:28:04Z"
           enc: |-
