@@ -1,0 +1,210 @@
+# slskd (chart bjw-s app-template 5.4.0, image ghcr.io/slskd/slskd 0.26.2)
+#
+# Soulseek client and download manager. Web UI at slskd.lan through Traefik.
+# The music library is mounted read-only as a share source; downloads land on
+# the downloads share (the same one qBittorrent uses). Application state (SQLite
+# databases, logs) lives on a 5Gi Longhorn volume.
+#
+# The peer port 50300 is exposed on the Cilium pool IP 10.2.2.9; like
+# qBittorrent's 6881 this needs no router port forward.
+defaultPodOptions:
+    securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+controllers:
+    main:
+        # slskd only creates its *default* download directories. The paths on
+        # the downloads share are configured explicitly, so they must already
+        # exist for the config validation to pass.
+        initContainers:
+            prepare-dirs:
+                image:
+                    repository: busybox
+                    tag: 1.37.0
+                command:
+                    - sh
+                    - -c
+                    - mkdir -p /downloads/slskd/incomplete
+                securityContext:
+                    runAsUser: 1000
+                    runAsGroup: 1000
+                    runAsNonRoot: true
+        containers:
+            main:
+                image:
+                    repository: ghcr.io/slskd/slskd
+                    tag: 0.26.2
+                # The image runs as slskd (uid/gid 1000) when started non-root;
+                # do not set PUID/PGID here, the entrypoint rejects both modes.
+                securityContext:
+                    runAsUser: 1000
+                    runAsGroup: 1000
+                    runAsNonRoot: true
+                env:
+                    - name: TZ
+                      value: ENC[AES256_GCM,data:yLtvPK3V7A+f9Gbq,iv:3TKD4AsrhBXOSNGdsm6TadyR0GtrNjJ1ayRcm7dYKDM=,tag:K/xF2KLWjhDlyFCN8T/U4g==,type:str]
+                    - name: SLSKD_CONFIG
+                      value: ENC[AES256_GCM,data:j1RykfnMYW+x4QI3gJJEwPY=,iv:AQrL8dlLAsL9epo/h1vZRtOuDj6GskWuvkkEAoOeQ/4=,tag:1fz0Of/2sPo76LaaPBE4dw==,type:str]
+                    - name: SLSKD_REMOTE_CONFIGURATION
+                      value: ENC[AES256_GCM,data:22WJUrs=,iv:CXYcU0XMauNcoTk8jC35T99dfjz4HjjqPEDUK8NMtxI=,tag:9wpseZPdwS9Ev1AQzZbUhQ==,type:str]
+                    - name: SLSKD_SLSK_USERNAME
+                      valueFrom:
+                        secretKeyRef:
+                            name: ENC[AES256_GCM,data:ptOWewD4P5FciuJkDrWeizM=,iv:PmpGNBybSin3J5XtkdydApY5F28glWhQcXmZNMS3cYU=,tag:Tw8XqOGDzWib+WOGVVRYhw==,type:str]
+                            key: ENC[AES256_GCM,data:RC1I7AIIjzlf3yAvTcwoK50=,iv:eI7AlWOM5Jhvs1MMV10DUz46Cu9+wOy9SIG/QbD9Zl0=,tag:QzJoiRI0EDchNK616bJtxA==,type:str]
+                    - name: SLSKD_SLSK_PASSWORD
+                      valueFrom:
+                        secretKeyRef:
+                            name: ENC[AES256_GCM,data:jtUTERCbmy+HhkD0QWsNEIU=,iv:WhLZWukWIJWiBq9WxT4MZ+9T9t+FPw57x07Kt9NMyoM=,tag:EAKL69gsu+RN+2BWCZXCFw==,type:str]
+                            key: ENC[AES256_GCM,data:b8jc6SskOKAQtFxdc0g8scg=,iv:Y+9mabdx8cqw5NDS4s1aJ+hM41szZDYb4zdokd5g+Ag=,tag:0wJGm88el4JVWwQ/cZeljg==,type:str]
+                    - name: SLSKD_USERNAME
+                      valueFrom:
+                        secretKeyRef:
+                            name: ENC[AES256_GCM,data:9wxrlkcqLyxlWAurryXuXU4=,iv:/ni8nkHxPmOCUruKki1kjf4LGKk+/pxwHKEalAHAtsY=,tag:lRMxmbqF+gPInMkH7afgdA==,type:str]
+                            key: ENC[AES256_GCM,data:h8Kxpvq1NltdjRum,iv:BUwfqtdCUM6gvNmFaOoH+zZeh3/2XRLOmyUL9tHetEM=,tag:fhs1NHxm8jPyxEIgVZCDEg==,type:str]
+                    - name: SLSKD_PASSWORD
+                      valueFrom:
+                        secretKeyRef:
+                            name: ENC[AES256_GCM,data:jCb+YJpKLAp70uhTtnbdJVE=,iv:Fwy8SiiVY9qNJ45KzJL8aeXlV0ix2a+eSZRmjgosTVQ=,tag:cYXu92XD/N9JPSfjsAmY0Q==,type:str]
+                            key: ENC[AES256_GCM,data:NG1Tz+LFDS2R4pj0,iv:NvEBbsO2DKX7+Hhjpu3WIVurma3lcsQ52FllTAy9Pu8=,tag:ofZ1Sq2sl+eOSuxwrBX1rA==,type:str]
+                    - name: SLSKD_JWT_KEY
+                      valueFrom:
+                        secretKeyRef:
+                            name: ENC[AES256_GCM,data:4QJEg5NQDK52hCrKEe2m5UM=,iv:iYPrOdE5vUJXeKyYz5IQKdVh+e3Q5x5qDSjkbRMA3QU=,tag:7RtJb9+f1iO6sg8I9pEkoA==,type:str]
+                            key: ENC[AES256_GCM,data:dVX8XcezKw==,iv:l/v4kfsnQRXTru7Wm9MYPkvRGVhuoJkBJpmEiQGQpAY=,tag:jIC2/ExugWx7MA60dsoiSw==,type:str]
+                    - name: SLSKD_API_KEY
+                      valueFrom:
+                        secretKeyRef:
+                            name: ENC[AES256_GCM,data:YKCFWzVz1P5VicrBIgGGQTk=,iv:jFKYj7RBN9TN+xhiZ2XhwijCleGekv4b1RSIoMxD6OE=,tag:Dcw0TP2LMUOpm180goCaeA==,type:str]
+                            key: ENC[AES256_GCM,data:XUoF5MzxhA==,iv:0lIGOZzt4mmmgokUymxY/0AOIgE6+OBXFErksEnIkEg=,tag:99JtAOD6Xw9jOttX0XLyeQ==,type:str]
+                probes:
+                    startup:
+                        enabled: true
+                        custom: true
+                        spec:
+                            httpGet:
+                                path: /health
+                                port: 5030
+                            initialDelaySeconds: 5
+                            periodSeconds: 5
+                            timeoutSeconds: 5
+                            failureThreshold: 30
+                    liveness:
+                        enabled: true
+                        custom: true
+                        spec:
+                            httpGet:
+                                path: /health
+                                port: 5030
+                            periodSeconds: 30
+                            timeoutSeconds: 10
+                            failureThreshold: 3
+                    readiness:
+                        enabled: true
+                        custom: true
+                        spec:
+                            httpGet:
+                                path: /health
+                                port: 5030
+                            periodSeconds: 10
+                            timeoutSeconds: 5
+                            failureThreshold: 3
+                resources:
+                    requests:
+                        cpu: 100m
+                        memory: 256Mi
+                    limits:
+                        memory: 2Gi
+configMaps:
+    slskd:
+        data:
+            slskd.yml: ENC[AES256_GCM,data:+kMr0sE9iQvzQ8hAeheKBrufQS+s5h4cevdxE2XN8f3ny3zcFbL3DG9keOIVkdZkZNBVOORym2XYMpNmYr5ITePM4NT4z0ak+MM5XjBc3Ko8ZQqSa0ZPxibPn5hlTT/1TxCyDp+8s9Q19rEn///QMuWa+ebxsszsMOnaK9lyfnNJ9xi8SaR732C5+VbUNNqAHFTHPrFaOS4fPZHVmP/6RfNFFhB6WN6o6TRgIxUCsxq+aq/7OxWnGBYtzajlFffRJ/DSEPv6j5qO374BKUhVlwBdS4hFYaWKdZBzSt05HQd9hgkc3ZkW4uv4FDjLMxb+25utZBSiNB/H4KaQHyHBLtL6qQB7jyhWKjz3g3ZrjCIo533v/PQdGkxP10wEPxuaRXsgeSxzhZNgZp6GFsU+TorGAFwPGronsatWwG/sCG+sELP+KRpmD0Qqw7IwccqDMxY1NM8orxq87/7zaD/l8Us/TxBj452yLokXRZLjgnY2BAkJCIrXtFKg5RfgFtO3ymF/Vrfpy5xOXdBFlSwHgNqZoORD0+2uSn7ibzaCvtaUuOsGlCf9HctR/Nbi5c97o4fM7CxmSI/bPxuLVp1UzitiMMXBaiwytWzHb3Ix7quFmOGhZPZhIxtdmj6W8j4Z2Ut9/8vmRx+C0NLf9Oo6EDDMxXF14MJiY+c+QEdHJyv9zcT3B3NuHIPAhLUuSiaLtgO0kwyIKDveJI57uzncYwdPnc3/VLXArBmv7wXW48Xissjw9LAcUChvnrdi7JP+ewGBSwhBIbiy/wAycUyOWTlVoo9X2OTyerexFSUvqsrJXZdBwtYg87J0T3uuAR5+ItjKREtyecEunhKa2yJzLZgMrMt/bNSp/85Ahlp0wyI+fAM78h129Rg0aHakoV7Pi0KzbgpzESXEa3OwotPiPw==,iv:06pbviv+D1GXi+LozvzrLE0X56axLdWutKY5b/Eeu78=,tag:Buu+rmQa9ZK89gZRFm+mcA==,type:str]
+service:
+    main:
+        ports:
+            http:
+                port: 5030
+    soulseek:
+        enabled: true
+        type: LoadBalancer
+        externalTrafficPolicy: Local
+        loadBalancerIP: 10.2.2.9
+        ports:
+            soulseek:
+                enabled: true
+                port: 50300
+                protocol: TCP
+                targetPort: 50300
+ingress:
+    main:
+        enabled: true
+        className: traefik
+        annotations:
+            external-dns.alpha.kubernetes.io/enabled: "true"
+        hosts:
+            - host: slskd.lan
+              paths:
+                - path: /
+                  pathType: Prefix
+                  # Two services exist (http and soulseek), so name the target.
+                  service:
+                    identifier: main
+                    port: http
+persistence:
+    config:
+        enabled: true
+        type: persistentVolumeClaim
+        accessMode: ReadWriteOnce
+        storageClass: longhorn
+        size: 5Gi
+        globalMounts:
+            - path: /app
+    slskd-config:
+        enabled: true
+        type: configMap
+        identifier: slskd
+        globalMounts:
+            - path: /config
+              readOnly: true
+    downloads:
+        enabled: true
+        type: nfs
+        server: truenas.lan
+        path: /mnt/main_storage/downloads
+        globalMounts:
+            - path: /downloads
+    music:
+        enabled: true
+        type: nfs
+        server: truenas.lan
+        path: /mnt/main_storage/music
+        globalMounts:
+            - path: /music
+              readOnly: true
+sops:
+    lastmodified: "2026-12-27T12:05:20Z"
+    mac: ENC[AES256_GCM,data:nBFDiKlr32Fz1854KjKFkmVp5Wl6O397C+eaKIa+rF+TG8hm0a5HF/Ggg/KESG/u6+TOe3yxB5MeaGk1JUBv1ei+nvad/2xIYtqHpKzeDOwO+VAjabxKvoCKVMIUzTwgRE487E6LpqLTG/BsdG/bsGALYSLoYOOxRvg8vl3ZkpA=,iv:qxFazFlNtAgMHQ8MB1dElesRYE+lu7k5HJSzWHZmhJI=,tag:nMtTLax69RcXszC2a8d2gg==,type:str]
+    pgp:
+        - created_at: "2026-12-27T12:05:20Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIMA7uy4qQr71wiAQ/+P5f/MbjbqeoPWdkMm3G05GFzfzEr2oXBB13KZmL/arUM
+            MXOeOxb1FGpmfqOpW3l2q6TpP4lfomq+1Q3FdN61sv8b4dayocQ7lbDq/TUkNsE5
+            fv46ZtMEjHyTrU1Bdg6tVdSqC4uiPZFjcCGx5qVi0OSuEZXELerVlE6uxdMWRk1U
+            gnCKTCBECQseuLvZ6Tmh0SlZFmQO3TdZrPRh+a/y0Hwnenj2p/sLFCuGq3kjGSAo
+            ZNuoqsiPNjEK2vapT4JsFNfjU9MJbKWb5iV1nppxoYHHs6MrjBfanf5Vlg9+8rPG
+            gwX9PTK9TkVyxmqb2AFD9omUbYblGTAN0IObc1HYbHNU85BVao7jbgjPI2bxK64e
+            MWLhS4Ok9hww0X3sdOdKe9XZJX0RpH13zPXdDF4BuRrRYCIdNMAmwpFaNfqz89cj
+            pk8Xde4VmS6B6K1Mj1zEnGqK9u/JB1cBuW0cX/6LKo7WAEOyPWmR9ONV1mtM+Pfe
+            wJAXvfYAxGAmjvzLTjJSsn/BRe2aQFEnFkvCDTkMwNFlQ4zJwh/coSEng0JyW4ju
+            c5QGBoumrWJ9R1UwNhOwHbe/Slml9TFF1KT73tVtSEIOLwC9ccg9bXJPnMe+dFF7
+            uutNqOgd1kh2dlnnVkz2QPK+gMHYipxSc/7RhN8TYe+Ul8/XI4LjAeWhavjBuQ7S
+            XgHIQHQVVeO8zcTurE07cCtKuCT8D+cZ2JshB+Ksypm/nrLHnFcRV4ulJSY664Oi
+            cZ5V3c6qHkQzLxZEIQCfUoQ8AuEiQF1JVu5gCubHNQLxuRPFATy21d2Yxu1CjOA=
+            =aI86
+            -----END PGP MESSAGE-----
+          fp: DC6910268E657FF70BA7EC289974494E76938DDC
+    encrypted_regex: ^(password|value|ssh-key|api-key|user|username|privateKey|clientSecret|clientId|apiKey|extraArgs.*|.*Secret.*|extraEnvVars|.*SECRET.*|.*secret.*|key|.*Password|.*PASS|.*SOCIALACCOUNT_PROVIDERS|.*\.ya?ml|token)$
+    mac_only_encrypted: true
+    version: 3.10.2

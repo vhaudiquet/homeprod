@@ -39,6 +39,7 @@ resources:
   - personal/syncthing
   - personal/media/music/aurral
   - personal/media/music/navidrome
+  - personal/media/music/slskd
   - personal/media/photoprism
   - personal/media/torrent
   - personal/notes/notesnook

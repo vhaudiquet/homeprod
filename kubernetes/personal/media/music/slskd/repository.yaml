@@ -1,0 +1,12 @@
+# slskd has no official chart. Use the bjw-s app-template (OCI), the same
+# base as Navidrome; it lets us set the LoadBalancer IP and NFS mounts
+# directly instead of patching a community chart's Service.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: bjw-s
+  namespace: slskd
+spec:
+  interval: 1h
+  type: oci
+  url: oci://ghcr.io/bjw-s-labs/helm
