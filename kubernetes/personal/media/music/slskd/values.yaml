@@ -50,27 +50,27 @@ controllers:
                     - name: SLSKD_SLSK_USERNAME
                       valueFrom:
                         secretKeyRef:
-                            name: ENC[AES256_GCM,data:ptOWewD4P5FciuJkDrWeizM=,iv:PmpGNBybSin3J5XtkdydApY5F28glWhQcXmZNMS3cYU=,tag:Tw8XqOGDzWib+WOGVVRYhw==,type:str]
+                            name: ENC[AES256_GCM,data:YKCFWzVz1P5VicrBIgGGQTk=,iv:jFKYj7RBN9TN+xhiZ2XhwijCleGekv4b1RSIoMxD6OE=,tag:Dcw0TP2LMUOpm180goCaeA==,type:str]
                             key: ENC[AES256_GCM,data:RC1I7AIIjzlf3yAvTcwoK50=,iv:eI7AlWOM5Jhvs1MMV10DUz46Cu9+wOy9SIG/QbD9Zl0=,tag:QzJoiRI0EDchNK616bJtxA==,type:str]
                     - name: SLSKD_SLSK_PASSWORD
                       valueFrom:
                         secretKeyRef:
-                            name: ENC[AES256_GCM,data:jtUTERCbmy+HhkD0QWsNEIU=,iv:WhLZWukWIJWiBq9WxT4MZ+9T9t+FPw57x07Kt9NMyoM=,tag:EAKL69gsu+RN+2BWCZXCFw==,type:str]
+                            name: ENC[AES256_GCM,data:YKCFWzVz1P5VicrBIgGGQTk=,iv:jFKYj7RBN9TN+xhiZ2XhwijCleGekv4b1RSIoMxD6OE=,tag:Dcw0TP2LMUOpm180goCaeA==,type:str]
                             key: ENC[AES256_GCM,data:b8jc6SskOKAQtFxdc0g8scg=,iv:Y+9mabdx8cqw5NDS4s1aJ+hM41szZDYb4zdokd5g+Ag=,tag:0wJGm88el4JVWwQ/cZeljg==,type:str]
                     - name: SLSKD_USERNAME
                       valueFrom:
                         secretKeyRef:
-                            name: ENC[AES256_GCM,data:9wxrlkcqLyxlWAurryXuXU4=,iv:/ni8nkHxPmOCUruKki1kjf4LGKk+/pxwHKEalAHAtsY=,tag:lRMxmbqF+gPInMkH7afgdA==,type:str]
+                            name: ENC[AES256_GCM,data:YKCFWzVz1P5VicrBIgGGQTk=,iv:jFKYj7RBN9TN+xhiZ2XhwijCleGekv4b1RSIoMxD6OE=,tag:Dcw0TP2LMUOpm180goCaeA==,type:str]
                             key: ENC[AES256_GCM,data:h8Kxpvq1NltdjRum,iv:BUwfqtdCUM6gvNmFaOoH+zZeh3/2XRLOmyUL9tHetEM=,tag:fhs1NHxm8jPyxEIgVZCDEg==,type:str]
                     - name: SLSKD_PASSWORD
                       valueFrom:
                         secretKeyRef:
-                            name: ENC[AES256_GCM,data:jCb+YJpKLAp70uhTtnbdJVE=,iv:Fwy8SiiVY9qNJ45KzJL8aeXlV0ix2a+eSZRmjgosTVQ=,tag:cYXu92XD/N9JPSfjsAmY0Q==,type:str]
+                            name: ENC[AES256_GCM,data:YKCFWzVz1P5VicrBIgGGQTk=,iv:jFKYj7RBN9TN+xhiZ2XhwijCleGekv4b1RSIoMxD6OE=,tag:Dcw0TP2LMUOpm180goCaeA==,type:str]
                             key: ENC[AES256_GCM,data:NG1Tz+LFDS2R4pj0,iv:NvEBbsO2DKX7+Hhjpu3WIVurma3lcsQ52FllTAy9Pu8=,tag:ofZ1Sq2sl+eOSuxwrBX1rA==,type:str]
                     - name: SLSKD_JWT_KEY
                       valueFrom:
                         secretKeyRef:
-                            name: ENC[AES256_GCM,data:4QJEg5NQDK52hCrKEe2m5UM=,iv:iYPrOdE5vUJXeKyYz5IQKdVh+e3Q5x5qDSjkbRMA3QU=,tag:7RtJb9+f1iO6sg8I9pEkoA==,type:str]
+                            name: ENC[AES256_GCM,data:YKCFWzVz1P5VicrBIgGGQTk=,iv:jFKYj7RBN9TN+xhiZ2XhwijCleGekv4b1RSIoMxD6OE=,tag:Dcw0TP2LMUOpm180goCaeA==,type:str]
                             key: ENC[AES256_GCM,data:dVX8XcezKw==,iv:l/v4kfsnQRXTru7Wm9MYPkvRGVhuoJkBJpmEiQGQpAY=,tag:jIC2/ExugWx7MA60dsoiSw==,type:str]
                     - name: SLSKD_API_KEY
                       valueFrom:
@@ -88,7 +88,7 @@ controllers:
                             initialDelaySeconds: 5
                             periodSeconds: 5
                             timeoutSeconds: 5
-                            failureThreshold: 30
+                            failureThreshold: 120
                     liveness:
                         enabled: true
                         custom: true
@@ -182,8 +182,8 @@ persistence:
             - path: /music
               readOnly: true
 sops:
-    lastmodified: "2026-12-27T12:05:20Z"
-    mac: ENC[AES256_GCM,data:nBFDiKlr32Fz1854KjKFkmVp5Wl6O397C+eaKIa+rF+TG8hm0a5HF/Ggg/KESG/u6+TOe3yxB5MeaGk1JUBv1ei+nvad/2xIYtqHpKzeDOwO+VAjabxKvoCKVMIUzTwgRE487E6LpqLTG/BsdG/bsGALYSLoYOOxRvg8vl3ZkpA=,iv:qxFazFlNtAgMHQ8MB1dElesRYE+lu7k5HJSzWHZmhJI=,tag:nMtTLax69RcXszC2a8d2gg==,type:str]
+    lastmodified: "2026-12-27T13:37:35Z"
+    mac: ENC[AES256_GCM,data:4aKt+tT0elunrkdksMEiYiFAGnBZWhiiUEIcaSloNnSsnIrDrVAjfDDFSzQfOo2VX+eZJEBNIeiermoSevcaxpKBhA0q4l1C+efy7bat9GRoVAhEM+8o6m1N9+KuqBm+29rP8ywpbJYdUVT3AYknYv8+1hRnGvwQo9+r5v4Qe6M=,iv:9+ezaUOHe1qS+cJbygS4QXPqJR88GW3cveX/qiXSsXw=,tag:tuepmUSCd/uCfkkTYY80HQ==,type:str]
     pgp:
         - created_at: "2026-12-27T12:05:20Z"
           enc: |-
