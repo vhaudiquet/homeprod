@@ -18,14 +18,15 @@ env:
     - name: TZ
       value: ENC[AES256_GCM,data:AjoPS8ArxFUlhMo1,iv:ioBTjxBmsinsjkmnqYGt5przrNkCWEYgXLkUwgH+wI4=,tag:vatucfhSM80wq2Tm6TIqgw==,type:str]
     - name: PUID
-      value: ENC[AES256_GCM,data:Wz8uag==,iv:nXTA0e77cey+i3yi4c6U6JNUiBB1WsfQ71ZxShSDpyc=,tag:lEQRdLKpiBbTe6UoGECLgg==,type:str]
+      value: ENC[AES256_GCM,data:Wzo7qQ==,iv:AUN25k5fKn/janbnfn0HIDF+3ma/ZB2/TR21yso7tlc=,tag:yI5diFo8cZo9HzG8/0FuHQ==,type:str]
     - name: PGID
       value: ENC[AES256_GCM,data:Wzo7qQ==,iv:AUN25k5fKn/janbnfn0HIDF+3ma/ZB2/TR21yso7tlc=,tag:yI5diFo8cZo9HzG8/0FuHQ==,type:str]
-    # qBittorrent reports /downloads (its mount of the downloads share);
-    # Aurral sees the same share at /data. The settings UI form does not
-    # persist mappings, so they come from the env var instead.
+    # qBittorrent reports /downloads and slskd reports /downloads/slskd.
+    # Aurral sees the downloads share at /data, so both /downloads paths
+    # map to /data. The settings UI form does not persist mappings, so they
+    # come from the env var instead.
     - name: PATH_MAPPINGS
-      value: ENC[AES256_GCM,data:QoSJdXJ4Ctiuoyi3vm6pSSlsCy22rti/uhaVgA==,iv:ncawHmgbDd2dEcO0dBupxxBo++UK4rJIVgMJqGda/oE=,tag:+lRrXKI3JqIQps974jWyDA==,type:str]
+      value: ENC[AES256_GCM,data:qed+FKZkE5OnHQGlyQkipY13bCbEMWfT7nJ4Ds7rM5MhKycYMZM6VlxelcGx2vU7rwIj,iv:mypAdhlte1HxlEt1MCAF33YA+BUvQPeEQlJiOdfxYlc=,tag:8U9dg728ECRqU50QQWI2mw==,type:str]
 persistence:
     data:
         enabled: true
@@ -57,8 +58,8 @@ resources:
     limits:
         memory: 1536Mi
 sops:
-    lastmodified: "2026-12-15T23:37:26Z"
-    mac: ENC[AES256_GCM,data:2T5vZxVdhnbk3TMLpbVcvcTwUDLVkhpJnOrvLHwqk3qRNtOd8Ilg7KdmAT1cUJArjUGdxSdimhGwqzwNG9CBNCFnDJ+KjYOZjaBbc4GhEZiIXjywNVphIJvg2yOcSqaXSEpIIleYt7V0xd0Zeakee2ViguOScfs+6Lt6oo0XUc4=,iv:Q4E+LvlbQwtm2qc8QK4uFRmWfP8T2OF4847XweqCFCQ=,tag:GoHQCwLBbWsg+awDUtu07w==,type:str]
+    lastmodified: "2026-12-28T00:28:13Z"
+    mac: ENC[AES256_GCM,data:dIeED9qSmO9t6CigKxGjbTPbTMARTIFAvze6da22GSoHky82IOioJ6Jz7ypW/wQO7RV/YBphcfXMh5ZO3hstzgn/p2vCFQ2RE21/Vak7Z+lZTkxzGGFiFp/T5DDCb2AHogjJhoCUQZoeCdZMGRJL/xepoWNyEwZW0iInWNDq7Lk=,iv:QUHMRc5Kwy+SNKH50k0VJ0jQtnZKaQhaMRPVNiFqnRQ=,tag:pMQepmMAPcxuAjmCik8w/Q==,type:str]
     pgp:
         - created_at: "2026-12-15T23:37:26Z"
           enc: |-
